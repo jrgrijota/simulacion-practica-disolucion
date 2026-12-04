@@ -113,6 +113,8 @@ table.cu{border-collapse:collapse;width:100%}
 .mandos{gap:5px}
 .mandos .bot{height:28px;padding:0 7px;border-width:1.5px;touch-action:none;user-select:none;-webkit-user-select:none}
 .mandos .bot.pulsado{background:var(--toque);color:#fff}
+/* En pantalla grande el material se arrastra: los botones son la vía de teclado y solo se ven con el foco */
+@media (min-width:901px){.mandos:not(:focus-within){opacity:0;pointer-events:none}}
 .epi{white-space:nowrap;position:absolute;left:14px;top:12px;height:32px;display:flex;align-items:center;gap:7px;padding:0 12px 0 9px;border-radius:16px;background:#fff;border:2px solid var(--toque);color:var(--toque);font-weight:650;cursor:pointer;z-index:2}
 .epi[aria-pressed=true]{background:rgba(240,250,244,.96);border:1px solid #b9dcc8;color:var(--bien)}
 .epi svg{display:block}

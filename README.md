@@ -21,8 +21,16 @@ Enlace directo: `?nivel=guiada|libre&curso=eso|bach&encargo=A|B|C|1…30`.
 
 ## Cómo se maneja
 
-- Cada instrumento tiene sus botones debajo. Los de **agua**, **Remover** y **Gota** se mantienen
-  pulsados. Las teclas **ON** y **TARA** de la balanza se pulsan en el dibujo.
+- El material se coge y se lleva con el puntero, como en el laboratorio. El frasco de reactivo se abre
+  tocándolo. La **espátula** coge más cuanto más se hunde; sobre el vidrio de reloj se vuelca al bajarla
+  y suelta cristal a cristal si se mueve a un lado y a otro. El **vidrio de reloj** se lleva al plato y
+  después al vaso. El **frasco lavador** echa agua al acercar su punta al vaso, al vidrio de reloj o a
+  la boca del matraz. La **varilla** remueve al moverla. El **vaso** se vierte llevándolo a la boca del
+  matraz. El **embudo** espera en el escurridor y el **tapón** y el **cuentagotas**, en la mesa: el
+  cuentagotas se deja sobre la boca del matraz y suelta una gota cada vez que se toca. Con el tapón
+  puesto, el matraz se voltea arrastrándolo hacia un lado.
+- Las teclas **ON** y **TARA** de la balanza se pulsan en el dibujo. Los botones solo aparecen al
+  recorrer la página con el teclado (y en el móvil, donde el banco se ve por partes).
 - El **ojo** se arrastra (o se mueve con las flechas). La vista ampliada ×5 enseña el aforo como se ve
   desde esa altura: una sola línea si el ojo está a su altura y un óvalo si no lo está.
 - Los errores no se bloquean: se pueden cometer y dejan huella (cristales en el vidrio de reloj, gotas
