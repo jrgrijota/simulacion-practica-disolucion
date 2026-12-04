@@ -1,1 +1,42 @@
-# simulacion-practica-disolucion
+# Preparar una disolución — Práctica de laboratorio
+
+Práctica de laboratorio simulada para **Física y Química de ESO y 1.º de Bachillerato**: se prepara
+una disolución de sulfato de cobre(II) de concentración conocida pesando el soluto, disolviéndolo en
+un vaso, pasándolo a un **matraz aforado**, enrasando gota a gota y homogeneizando. Forma parte de la
+gama **Prácticas de laboratorio** de [simulaciencia.es](https://simulaciencia.es).
+
+## Niveles y curso
+
+- **Guiada:** ocho pasos con su porqué y un cuaderno que revisa cada dato (valor, cifras y unidad).
+  Usa los encargos de práctica **A, B y C**. Al final, el técnico mide la disolución y dice cuánto
+  soluto llegó al matraz, cómo quedó el enrase y si es homogénea.
+- **Libre:** solo el material y el número de encargo, sin corrección, para trabajar con el guion en
+  papel. Usa los **30 encargos numerados** (uno por alumno), que cambian el volumen (50, 100 o 250 mL)
+  y la concentración. El botón «Entregar al técnico» da la concentración que de verdad tiene la
+  disolución. La clave va en la guía docente (`js/encargos.js`).
+- **ESO:** concentración en g/L (gramos de cristales por litro).
+- **Bachillerato:** mol/L con la masa molar de la sal hidratada (249,69 g/mol) e incertidumbre de c.
+
+Enlace directo: `?nivel=guiada|libre&curso=eso|bach&encargo=A|B|C|1…30`.
+
+## Cómo se maneja
+
+- Cada instrumento tiene sus botones debajo. Los de **agua**, **Remover** y **Gota** se mantienen
+  pulsados. Las teclas **ON** y **TARA** de la balanza se pulsan en el dibujo.
+- El **ojo** se arrastra (o se mueve con las flechas). La vista ampliada ×5 enseña el aforo como se ve
+  desde esa altura: una sola línea si el ojo está a su altura y un óvalo si no lo está.
+- Los errores no se bloquean: se pueden cometer y dejan huella (cristales en el vidrio de reloj, gotas
+  azules en el vaso, charco si se vierte sin embudo, color en capas si no se invierte).
+
+## Modelo
+
+- Escala única de 2 px/mm, vista frontal. Matraces de clase A con sus medidas reales; el nivel sale de
+  integrar el volumen del bulbo y del cuello. Una gota son 0,05 mL.
+- Sin ruido oculto: la concentración final es la masa de soluto que llegó al matraz entre el volumen
+  que hay en él. Al volcar queda entre el 2 % y el 4 % del soluto pegado al vidrio de reloj; al verter,
+  1,2 mL de líquido mojan el vaso, y cada enjuague arrastra la mayor parte.
+- Símbolos: división con «/» y multiplicación con «·».
+
+## Licencia
+
+Código bajo licencia MIT (`LICENSE`). Contenidos didácticos según `LICENSE-CONTENT.md`.
