@@ -18,7 +18,7 @@
   <h1>Preparar una disolución</h1>
   <span class="etiq">Práctica</span>
   <div class="carril" role="group" aria-label="Nivel" id="nivel"><button data-v="guiada">Guiada</button><button data-v="libre">Libre</button></div>
-  <div class="carril" role="group" aria-label="Curso" id="curso"><button data-v="eso">ESO</button><button data-v="bach">Bachillerato</button></div>
+  <div class="carril" role="group" aria-label="Curso" id="curso"><button data-v="eso">ESO</button><button data-v="bach">Bach<span class="corto">.</span><span class="largo">illerato</span></button></div>
   <label class="sel"><span class="vh">Encargo</span><select id="encargo" aria-label="Encargo"></select></label>
   <div class="esp"></div>
   <button class="ico" id="b-reiniciar" title="Empezar de nuevo" aria-label="Empezar de nuevo">↺</button>
@@ -37,6 +37,7 @@
 </nav>
 <main>
   <div class="banco" id="banco">
+    <p class="enc-movil" id="enc-movil"></p>
     <svg id="svg" viewBox="0 0 946 692" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Banco de laboratorio con el frasco de reactivo, una balanza, un matraz aforado, un vaso de precipitados, un frasco lavador y una vista ampliada del aforo"></svg>
     <button class="epi" id="b-epi" aria-pressed="false"></button>
     <div class="partes" id="partes" role="group" aria-label="Zona del banco"><button data-z="pesar" class="on">Pesar</button><button data-z="matraz">Matraz</button></div>

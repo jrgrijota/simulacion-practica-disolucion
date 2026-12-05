@@ -212,6 +212,8 @@
   // ===== Cartel del encargo =====
   function dibujarCartel() {
     vaciar(capaCartel);
+    var em = $('#enc-movil'), dd = datos(); em.innerHTML = '<b>' + nombreEnc(st.enc) + '</b> · ' + dd.V + ' mL de <b>' + concTexto() + '</b>';
+    if (movil.matches) return;   // en el móvil el encargo va en una franja encima del banco
     var x = 30, y = 58, w = 200, h = 268, d = datos();
     var g = el('g', { filter: 'url(#fHoja)', transform: 'rotate(-.6 ' + (x + w / 2) + ' ' + (y + h / 2) + ')' }, capaCartel);
     el('rect', { x: x, y: y, width: w, height: h, rx: 2, fill: '#fdfdfb' }, g);
@@ -1210,7 +1212,11 @@
     try { history.replaceState(null, '', '?' + u.searchParams.toString()); } catch (e) { }
   }
   function ajustarVista() {
-    if (movil.matches) svg.setAttribute('viewBox', (st.zona === 'pesar' ? 30 : 426) + ' 0 520 626'); else svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    if (movil.matches) {   // solo lo que hace falta en cada zona: el banco gana alto y los botones quedan a la vista
+      var abajo = CANTO + 8, arriba = st.zona === 'pesar' ? 228 : clamp(Math.min(MZ.yTop - 120, ESC.y - 8), 0, 200);
+      svg.setAttribute('viewBox', (st.zona === 'pesar' ? 30 : 426) + ' ' + arriba + ' 520 ' + (abajo - arriba)); svg.style.aspectRatio = '520 / ' + (abajo - arriba);
+    } else { svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.aspectRatio = ''; }
+    $('#banco').style.setProperty('--franja', movil.matches ? svg.offsetTop + 'px' : '0px');
     document.querySelectorAll('#partes button').forEach(function (b) { b.classList.toggle('on', b.dataset.z === st.zona); });
   }
   function empezar() {
@@ -1230,7 +1236,7 @@
   document.querySelectorAll('.pestanas button').forEach(function (b) { b.onclick = function () { document.body.dataset.p = b.dataset.p; document.querySelectorAll('.pestanas button').forEach(function (q) { q.classList.toggle('on', q === b); }); colocarMandos(); }; });
   document.body.dataset.p = 'banco';
   window.addEventListener('resize', function () { ajustarVista(); colocarMandos(); dibujar(); });
-  if (movil.addEventListener) movil.addEventListener('change', function () { ajustarVista(); todo(); });
+  if (movil.addEventListener) movil.addEventListener('change', function () { dibujarCartel(); ajustarVista(); todo(); });
   empezar();
   window.__lab = function () { return { lab: lab, cu: cu, MZ: MZ, paso: st.nivel === 'guiada' ? pasoActual() : null, real: real(), lectura: lectura() }; };
 })();

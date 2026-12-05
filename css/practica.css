@@ -35,7 +35,7 @@ h1{margin:0;font-size:21px;font-weight:650;letter-spacing:-.2px;color:var(--tint
 .pestanas{display:none}
 main{flex:1;display:flex;gap:12px;padding:12px;min-height:0}
 .banco{flex:1;min-width:0;border-radius:12px;overflow:hidden;position:relative;box-shadow:0 0 0 1px #c5cfd7;background:#d6dde2}
-.banco svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.banco>svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 .col{width:384px;flex:none;display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
 
 /* Hojas: guion y cuaderno */
@@ -119,6 +119,11 @@ table.cu{border-collapse:collapse;width:100%}
 .epi[aria-pressed=true]{background:rgba(240,250,244,.96);border:1px solid #b9dcc8;color:var(--bien)}
 .epi svg{display:block}
 .partes{display:none}
+.enc-movil{display:none}
+.corto{display:none}
+@media (max-width:900px){.corto{display:inline}}
+/* El banco deja desplazar la página; solo el material que se coge bloquea el gesto */
+#svg [data-arr],#svg #ojo,#svg #ojo *,#svg [data-tecla],#svg [data-tecla] *{touch-action:none}
 .opc{margin:8px 14px 0}
 .opc p{margin:0 0 4px;font-weight:650;color:var(--tinta)}
 .opc .opciones{margin:0}
@@ -137,9 +142,15 @@ table.cu{border-collapse:collapse;width:100%}
 @media (max-width:900px){
   body{overflow:auto}
   .app{height:auto;min-height:100dvh}
-  header{flex-wrap:wrap;gap:8px;padding:8px 10px}
+  header{flex-wrap:wrap;gap:6px 8px;padding:6px 10px}
+  header h1{order:1;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:17px}
+  header .sello{order:0} header .ico,header .menu-ajustes{order:2} header .carril,header .sel{order:4}
+  header::after{content:'';order:3;flex-basis:100%;height:0;margin-top:-6px}
+  .carril{padding:2px} .carril button{padding:4px 8px;font-size:14px}
+  .sel{height:32px;font-size:14px} .sel select{height:30px;padding:0 4px 0 8px}
+  header .ico{width:34px;height:32px}
+  .largo{display:none}
   .sello span{display:none} .sello{padding:0 7px}
-  h1{font-size:18px}
   .esp{display:none}
   .pestanas{display:flex;gap:4px;padding:8px 10px 0;background:#dde3e8}
   .pestanas button{flex:1;height:36px;border:1px solid var(--linea);border-radius:8px;background:#fff;font-weight:600;color:var(--suave)}
@@ -151,14 +162,17 @@ table.cu{border-collapse:collapse;width:100%}
   .mandos{position:static;transform:none;flex-wrap:wrap;justify-content:center}
   .mandos[hidden]{display:none}
   .mandos .bot{height:36px}
-  .partes{display:flex;position:absolute;right:8px;top:8px;background:var(--hundido);border:1px solid var(--linea);border-radius:8px;padding:3px;gap:2px;z-index:2}
-  .partes button{border:0;background:none;font-weight:600;padding:4px 10px;border-radius:6px;color:var(--suave)}
+  /* Banco en el móvil: franja del encargo, fila de gafas y zonas, y el dibujo debajo (nada tapa el dibujo) */
+  .banco{overflow:visible;box-shadow:none;background:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .enc-movil{display:block;flex-basis:100%;margin:0;padding:5px 10px;border-radius:8px;background:#fdfdfb;border:1px solid #dfe3de;color:#1e2b36;font-size:14px;line-height:1.3}
+  .enc-movil b{color:#14202b}
+  .banco .epi{position:static;order:1;height:32px;font-size:14px;padding:0 10px 0 7px}
+  .partes{display:flex;position:static;order:2;margin-left:auto;background:var(--hundido);border:1px solid var(--linea);border-radius:8px;padding:2px;gap:2px}
+  .partes button{border:0;background:none;font-weight:600;padding:4px 10px;border-radius:6px;color:var(--suave);font-size:14px}
   .partes button.on{background:#fff;color:var(--toque);box-shadow:0 0 0 2px var(--toque) inset}
-  .epi{left:8px;top:8px}
-  .estado{right:auto;left:8px;top:46px}
-  .banco{overflow:visible;box-shadow:none;background:none}
-  .banco svg{border-radius:10px;box-shadow:0 0 0 1px #c5cfd7;height:auto;aspect-ratio:520/626}
-  .estado{top:8px;left:8px;height:28px;font-size:13px}
+  .banco>svg{order:3;flex-basis:100%;border-radius:10px;box-shadow:0 0 0 1px #c5cfd7;height:auto;aspect-ratio:520/344;touch-action:pan-y}
+  .mandos-barra{order:4;flex-basis:100%}
+  .banco .estado{right:auto;left:8px;top:calc(8px + var(--franja,0px));height:28px;font-size:13px}
   body[data-p="banco"] .col{display:none}
   body[data-p="guion"] .banco, body[data-p="cuaderno"] .banco{display:none}
   body[data-p="guion"] #hoja-cuaderno, body[data-p="cuaderno"] #hoja-guion{display:none}
