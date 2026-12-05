@@ -972,7 +972,11 @@
   function terminarHold() {
     var k = lab.hold; lab.hold = null;
     if (k === 'aguaMatraz') comprobarPasado();
-    if ((k === 'aguaVaso' || k === 'arrastrar') && st.nivel === 'guiada' && lab.vertidos === 0 && lab.vaso.vw > MZ.V * .6) aviso('mal', 'Mucha agua para disolver: con los enjuagues te pasarás del aforo. Lo normal es menos de la mitad del volumen del matraz.');
+    if (k === 'aguaVaso' || k === 'arrastrar') {
+      var total = lab.vaso.vw + lab.mat.vol;
+      if (total > MZ.V * .85) aviso('mal', 'Te has pasado de agua en el vaso: con lo que hay ya no caben los enjuagues sin pasar del aforo.' + (lab.vaso.ms > 0 || lab.vertidos > 0 ? ' No se puede tirar, porque se iría soluto con ella.' : '') + ' Hay que empezar de nuevo: pulsa ↺.');
+      else if (st.nivel === 'guiada' && lab.vertidos === 0 && lab.vaso.vw > MZ.V * .6) aviso('mal', 'Mucha agua para disolver: con los enjuagues te pasarás del aforo. Lo normal es menos de la mitad del volumen del matraz. Si quieres hacerlo bien, empieza de nuevo con ↺.');
+    }
     todo();
   }
   var despierto = false, tPrev = 0;
