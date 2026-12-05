@@ -979,7 +979,9 @@
   svg.addEventListener('pointerdown', function (ev) {
     var t = ev.target.closest('[data-tecla]'); if (t) { teclaBalanza(t.getAttribute('data-tecla')); return; }
     if (ev.target.closest('#ojo')) { arrastraOjo = true; try { svg.setPointerCapture(ev.pointerId); } catch (e) { } ev.preventDefault(); return; }
-    var h = ev.target.closest('[data-arr]'); if (!h || lab.anim || drag) return;
+    var h = ev.target.closest('[data-arr]');
+    if (!h && movil.matches && !drag) { pan = { cx: ev.clientX, x0: vistaX, mov: false }; cancelAnimationFrame(animVista); return; }
+    if (!h || lab.anim || drag) return;
     var p = punto(ev), k = h.getAttribute('data-arr');
     drag = { tipo: k, x0: p.x, y0: p.y, x: p.x, y: p.y, px: p.x, mov: false };
     try { svg.setPointerCapture(ev.pointerId); } catch (e) { }
@@ -989,6 +991,7 @@
   });
   svg.addEventListener('pointermove', function (ev) {
     if (arrastraOjo) { moverOjo(punto(ev).y); return; }
+    if (pan) { var dx = (ev.clientX - pan.cx) * 520 / svg.clientWidth; if (Math.abs(dx) > 4) pan.mov = true; if (pan.mov) ponerVista(pan.x0 - dx); return; }
     if (!drag) return;
     var p = punto(ev), k = drag.tipo;
     if (!drag.mov) { if (Math.hypot(p.x - drag.x0, p.y - drag.y0) < 5) return; drag.mov = true; empezarArr(k); if (!drag) return; }
@@ -998,13 +1001,18 @@
     else if (k === 'varilla') lab.agita = Math.min(1, lab.agita + Math.abs(drag.x - drag.px) / 90);
     else if (k === 'matraz') girar();
     else if (k === 'vidrio' && movil.matches) {   // en el móvil, el banco pasa de una zona a otra al llegar al borde
-      if (st.zona === 'pesar' && p.x > 528) { st.zona = 'matraz'; ajustarVista(); pintarMandos(); }
-      else if (st.zona === 'matraz' && p.x < 448) { st.zona = 'pesar'; ajustarVista(); pintarMandos(); }
+      if (st.zona === 'pesar' && p.x > 528) irZona('matraz');
+      else if (st.zona === 'matraz' && p.x < 448) irZona('pesar');
     }
     if (despierto) return;
     dibujar();
   });
-  ['pointerup', 'pointercancel'].forEach(function (kk) { svg.addEventListener(kk, function () { if (arrastraOjo) { arrastraOjo = false; pintarCuaderno(); } finArr(); }); });
+  var pan = null;
+  function finPan() {   // al soltar, se queda en la zona hacia la que se ha deslizado
+    var p = pan; pan = null; if (!p || !p.mov) return;
+    var d = vistaX - p.x0; irZona(Math.abs(d) > 50 ? (d > 0 ? 'matraz' : 'pesar') : (p.x0 > (XP + XM) / 2 ? 'matraz' : 'pesar'));
+  }
+  ['pointerup', 'pointercancel'].forEach(function (kk) { svg.addEventListener(kk, function () { if (arrastraOjo) { arrastraOjo = false; pintarCuaderno(); } finPan(); finArr(); }); });
   svg.addEventListener('keydown', function (ev) {
     var t = ev.target.closest && ev.target.closest('[data-tecla]');
     if (t && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); var k = t.getAttribute('data-tecla'); teclaBalanza(k); var n = svg.querySelector('[data-tecla=' + k + ']'); if (n) n.focus(); return; }
@@ -1211,11 +1219,23 @@
     $('#enlace-clase').value = u.toString();
     try { history.replaceState(null, '', '?' + u.searchParams.toString()); } catch (e) { }
   }
+  // En el móvil el banco se ve por partes y se desliza con el dedo; cada parte enseña solo la altura que necesita
+  var XP = 30, XM = 426, vistaX = XP, animVista = null;
+  function arribaZona(z) { return z === 'pesar' ? 228 : clamp(Math.min(MZ.yTop - 120, ESC.y - 8), 0, 200); }
+  function ponerVista(x) {
+    vistaX = clamp(x, XP, XM);
+    var t = (vistaX - XP) / (XM - XP), abajo = CANTO + 8, arriba = arribaZona('pesar') + (arribaZona('matraz') - arribaZona('pesar')) * t;
+    svg.setAttribute('viewBox', vistaX.toFixed(1) + ' ' + arriba.toFixed(1) + ' 520 ' + (abajo - arriba).toFixed(1)); svg.style.aspectRatio = '520 / ' + (abajo - arriba).toFixed(1);
+  }
+  function irZona(z) {   // desliza hasta la zona con una animación corta
+    var de = vistaX, a = z === 'pesar' ? XP : XM, t0 = performance.now();
+    if (st.zona !== z) { st.zona = z; pintarMandos(); dibujar(); document.querySelectorAll('#partes button').forEach(function (b) { b.classList.toggle('on', b.dataset.z === z); }); }
+    cancelAnimationFrame(animVista);
+    (function paso(t) { var u = clamp((t - t0) / 240, 0, 1), e = 1 - Math.pow(1 - u, 3); ponerVista(de + (a - de) * e); if (u < 1) animVista = requestAnimationFrame(paso); else ajustarVista(); })(t0);
+  }
   function ajustarVista() {
-    if (movil.matches) {   // solo lo que hace falta en cada zona: el banco gana alto y los botones quedan a la vista
-      var abajo = CANTO + 8, arriba = st.zona === 'pesar' ? 228 : clamp(Math.min(MZ.yTop - 120, ESC.y - 8), 0, 200);
-      svg.setAttribute('viewBox', (st.zona === 'pesar' ? 30 : 426) + ' ' + arriba + ' 520 ' + (abajo - arriba)); svg.style.aspectRatio = '520 / ' + (abajo - arriba);
-    } else { svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.aspectRatio = ''; }
+    if (movil.matches) ponerVista(st.zona === 'pesar' ? XP : XM);
+    else { svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.aspectRatio = ''; }
     $('#banco').style.setProperty('--franja', movil.matches ? svg.offsetTop + 'px' : '0px');
     document.querySelectorAll('#partes button').forEach(function (b) { b.classList.toggle('on', b.dataset.z === st.zona); });
   }
@@ -1232,7 +1252,7 @@
   $('#b-ajustes').onclick = function () { var p = $('#pop-ajustes'); p.hidden = !p.hidden; this.setAttribute('aria-expanded', !p.hidden); };
   $('#b-copiar').onclick = function () { var i = $('#enlace-clase'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); } this.textContent = 'Copiado'; var b = this; setTimeout(function () { b.textContent = 'Copiar enlace'; }, 1500); };
   $('#b-pantalla').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); };
-  document.querySelectorAll('#partes button').forEach(function (b) { b.onclick = function () { st.zona = b.dataset.z; ajustarVista(); todo(); }; });
+  document.querySelectorAll('#partes button').forEach(function (b) { b.onclick = function () { irZona(b.dataset.z); }; });
   document.querySelectorAll('.pestanas button').forEach(function (b) { b.onclick = function () { document.body.dataset.p = b.dataset.p; document.querySelectorAll('.pestanas button').forEach(function (q) { q.classList.toggle('on', q === b); }); colocarMandos(); }; });
   document.body.dataset.p = 'banco';
   window.addEventListener('resize', function () { ajustarVista(); colocarMandos(); dibujar(); });
