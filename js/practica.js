@@ -12,7 +12,7 @@
   var VR = 50, VH = 140, VTOP = APOYO - VH;
   var ZOOM = 5, DIST_OJO = 500;            // el ojo está a 25 cm del matraz
   var RISE = 3, LAM = 6;                   // menisco: subida de 1,5 mm en la pared
-  var ESC = { x: 722, y: 60, w: 204, h: 122 }, EMBX = 799, EMBY = 146, TAPX = 808, PIPX = 690;   // escurridor y sitios de reposo
+  var ESC = { x: 741, y: 84, w: 164, h: 12 }, EMBX = 823, EMBY = 152, TAPX = 808, PIPX = 690;   // repisa de embudos y sitios de reposo
   var JM = APOYO - 176, YSOL = APOYO - 82;  // boca del frasco y nivel de los cristales dentro
   var GOTA = 0.05, PELICULA = 1.2;         // mL por gota; mL que quedan mojando el vaso al verter
   var MATRACES = {                         // medidas reales en px (2 px/mm)
@@ -143,7 +143,7 @@
   grad('gEnc', false, [[0, '#eef1f3'], [1, '#cdd5db']]);
   grad('gCanto', false, [[0, '#6a7783'], [.2, '#56636e'], [1, '#434f59']]);
   grad('gMueble', false, [[0, '#d6dde2'], [1, '#c6ced5']]);
-  grad('gCarc', false, [[0, '#ffffff'], [.12, '#f1f4f6'], [.7, '#e2e7eb'], [1, '#c2cbd2']]);
+  grad('gCarc', false, [[0, '#ffffff'], [.1, '#f3f6f8'], [.2, '#e6ebef'], [.24, '#f4f6f8'], [.7, '#e0e6ea'], [1, '#b4bec7']]);
   grad('gCarcLat', true, [[0, '#8e9aa4', .35], [.06, '#8e9aa4', 0], [.94, '#6f7c87', 0], [1, '#6f7c87', .4]]);
   grad('gPanel', false, [[0, '#3b4651'], [1, '#252d35']]);
   grad('gLCD', false, [[0, '#d6dfd1'], [1, '#bcc8b7']]);
@@ -153,11 +153,19 @@
   grad('gVidrio', true, [[0, '#48657a', .7], [.05, '#8fa9ba', .4], [.11, '#fff', .1], [.17, '#fff', .7], [.23, '#fff', .08], [.78, '#eaf2f7', .05], [.88, '#fff', .3], [.93, '#93abbb', .35], [1, '#405d72', .75]]);
   grad('gPE', true, [[0, '#b9c5ce'], [.12, '#eef2f5'], [.26, '#ffffff'], [.62, '#eaeff3'], [.88, '#d3dbe2'], [1, '#a9b6c0']]);
   grad('gTapon', true, [[0, '#1c5a94'], [.3, '#3f8fd0'], [.6, '#2a74b5'], [1, '#174d80']]);
-  grad('gTopacio', true, [[0, '#4a2408'], [.14, '#8a4a16'], [.3, '#b56a26'], [.62, '#8f4d18'], [.9, '#6b3610'], [1, '#3f1e06']]);
+  grad('gTopacio', true, [[0, '#2a1203'], [.06, '#5f2f0c'], [.2, '#a25a1e'], [.33, '#c47c32'], [.5, '#a05819'], [.82, '#6f3810'], [.95, '#4a2408'], [1, '#241003']]);
+  grad('gTapaN', true, [[0, '#07090b'], [.16, '#2c353c'], [.3, '#56626b'], [.44, '#262e34'], [.85, '#10151a'], [1, '#050607']]);
+  grad('gSomV', false, [[0, '#000', .34], [.14, '#000', 0], [.82, '#000', 0], [1, '#000', .34]]);
+  grad('gCurva', true, [[0, '#1d2a35', .2], [.14, '#1d2a35', 0], [.24, '#fff', .35], [.36, '#fff', 0], [.8, '#1d2a35', 0], [1, '#1d2a35', .22]]);
+  grad('gBulbo', true, [[0, '#2f4f65', .5], [.06, '#6a8ba0', .24], [.2, '#fff', 0], [.8, '#fff', 0], [.93, '#6a8ba0', .22], [1, '#2f4f65', .52]]);
+  grad('gLiqH', true, [[0, '#0d3f73', .34], [.14, '#0d3f73', .05], [.5, '#fff', .07], [.86, '#0d3f73', .05], [1, '#0d3f73', .36]]);
+  grad('gAgua', true, [[0, '#2f76b4', .46], [.16, '#5fa6de', .22], [.5, '#8cc4ee', .16], [.86, '#4f96d2', .24], [1, '#2a6aa5', .5]]);
+  grad('gHaya', false, [[0, '#e9cfa3'], [.5, '#d9b481'], [1, '#bf9560']]);
   grad('gEsp', false, [[0, '#f7fafb'], [.45, '#c3ccd3'], [1, '#7d8a95']]);
   grad('gGoma', true, [[0, '#8f2a2a'], [.35, '#d05a50'], [1, '#7c2323']]);
   function filtro(id, attrs, hijos) { var f = el('filter', Object.assign({ id: id }, attrs), defs); hijos.forEach(function (h) { el(h[0], h[1], f); }); }
   filtro('fS', { x: '-50%', y: '-400%', width: '200%', height: '900%' }, [['feGaussianBlur', { stdDeviation: 6 }]]);
+  filtro('fMuro', { x: '-30%', y: '-30%', width: '170%', height: '170%' }, [['feGaussianBlur', { stdDeviation: 11 }]]);
   filtro('fS2', { x: '-50%', y: '-400%', width: '200%', height: '900%' }, [['feGaussianBlur', { stdDeviation: 1.6 }]]);
   filtro('fHoja', { x: '-10%', y: '-10%', width: '125%', height: '125%' }, [['feDropShadow', { dx: 1, dy: 3, stdDeviation: 3, 'flood-color': '#1b2f40', 'flood-opacity': .18 }]]);
   filtro('fLupa', { x: '-20%', y: '-20%', width: '140%', height: '145%' }, [['feDropShadow', { dx: 0, dy: 4, stdDeviation: 7, 'flood-color': '#1b2f40', 'flood-opacity': .25 }]]);
@@ -179,8 +187,15 @@
     vaciar(capaFondo); var g = capaFondo;
     el('rect', { x: 0, y: 0, width: W, height: APOYO, fill: 'url(#gPared)' }, g);
     el('rect', { x: 0, y: 0, width: W, height: APOYO, fill: 'url(#gLuz)' }, g);
-    el('rect', { x: 0, y: APOYO - 34, width: W, height: 34, fill: '#cfd8de', opacity: .35 }, g);
-    el('line', { x1: 0, y1: APOYO - 34, x2: W, y2: APOYO - 34, stroke: '#fff', opacity: .7 }, g);
+    // alicatado blanco de 15 cm: juntas apenas marcadas, con su filo de luz
+    for (var jx = 143; jx < W; jx += 300) { el('line', { x1: jx, y1: 0, x2: jx, y2: APOYO - 34, stroke: '#b9c4cc', 'stroke-width': 1.6, opacity: .55 }, g); el('line', { x1: jx + 1.4, y1: 0, x2: jx + 1.4, y2: APOYO - 34, stroke: '#fff', 'stroke-width': 1, opacity: .8 }, g); }
+    [APOYO - 34 - 300, APOYO - 34 - 600].forEach(function (jy) { if (jy < 0) return; el('line', { x1: 0, y1: jy, x2: W, y2: jy, stroke: '#b9c4cc', 'stroke-width': 1.6, opacity: .55 }, g); el('line', { x1: 0, y1: jy + 1.4, x2: W, y2: jy + 1.4, stroke: '#fff', 'stroke-width': 1, opacity: .8 }, g); });
+    // copete de la encimera contra la pared
+    el('rect', { x: 0, y: APOYO - 34, width: W, height: 34, fill: 'url(#gEnc)' }, g);
+    el('rect', { x: 0, y: APOYO - 34, width: W, height: 34, fill: '#aeb9c2', opacity: .22 }, g);
+    el('line', { x1: 0, y1: APOYO - 33.2, x2: W, y2: APOYO - 33.2, stroke: '#fff', 'stroke-width': 1.6, opacity: .9 }, g);
+    el('rect', { x: 0, y: APOYO - 40, width: W, height: 6, fill: '#1d2a35', opacity: .05 }, g);
+    el('rect', { x: 0, y: APOYO - 5, width: W, height: 5, fill: '#1d2a35', opacity: .08 }, g);
     el('rect', { x: 0, y: APOYO, width: W, height: 12, fill: 'url(#gEnc)' }, g);
     el('rect', { x: 0, y: CANTO, width: W, height: 18, fill: 'url(#gCanto)' }, g);
     el('line', { x1: 0, y1: CANTO + .5, x2: W, y2: CANTO + .5, stroke: '#9aa6b0' }, g);
@@ -193,20 +208,22 @@
     placa(g, FR, 'Reactivo'); placa(g, BCX, 'Balanza · división 0,01 g'); placa(g, PX, 'Matraz ' + MZ.V + ' mL'); placa(g, VX, 'Vaso'); placa(g, LX - 8, 'Agua');
   }
 
-  function escurridor(g) {   // escurridor de pared: ahí espera el embudo
-    var E = ESC;
-    el('rect', { x: E.x + 3, y: E.y + 6, width: E.w, height: E.h, rx: 7, fill: '#1d2a35', opacity: .16, filter: 'url(#fS2)' }, g);
-    el('rect', { x: E.x, y: E.y, width: E.w, height: E.h, rx: 7, fill: '#f1f4f6', stroke: '#aeb9c2' }, g);
-    el('rect', { x: E.x + 2, y: E.y + 2, width: E.w - 4, height: 4, rx: 2, fill: '#fff' }, g);
-    el('rect', { x: E.x + 2, y: E.y + E.h - 7, width: E.w - 4, height: 5, rx: 2, fill: '#d9e0e5' }, g);
-    [[E.x + 10, E.y + 11], [E.x + E.w - 10, E.y + 11], [E.x + 10, E.y + E.h - 13], [E.x + E.w - 10, E.y + E.h - 13]].forEach(function (q) { el('circle', { cx: q[0], cy: q[1], r: 2.6, fill: '#b4bec7', stroke: '#87939d', 'stroke-width': .6 }, g); el('line', { x1: q[0] - 1.6, y1: q[1] + 1, x2: q[0] + 1.6, y2: q[1] - 1, stroke: '#6f7c86', 'stroke-width': .7 }, g); });
-    for (var j = 0; j < 2; j++) for (var i = 0; i < 4; i++) {
-      var px = E.x + 28 + i * 49.3, py = E.y + 34 + j * 54;
-      el('ellipse', { cx: px + 3, cy: py + 8, rx: 6, ry: 9, fill: '#1d2a35', opacity: .13 }, g);
-      el('circle', { cx: px, cy: py, r: 6.2, fill: '#e3e9ed', stroke: '#8a97a2' }, g);
-      el('circle', { cx: px, cy: py, r: 3.6, fill: '#f8fafb', stroke: '#b5c0c8', 'stroke-width': .6 }, g);
-      el('circle', { cx: px - 1.4, cy: py - 1.6, r: 1.3, fill: '#fff' }, g);
-    }
+  // Repisa de embudos de pared: una tabla de haya con taladros; el embudo descansa de pie en uno, con el vástago colgando
+  function tablaRepisa(g) {
+    var x = ESC.x, w = ESC.w, y = EMBY - 16, h = ESC.h;
+    el('rect', { x: x, y: y, width: w, height: h, rx: 2, fill: 'url(#gHaya)', stroke: '#8d6a40', 'stroke-width': .9 }, g);
+    el('line', { x1: x + 2, y1: y + 1.4, x2: x + w - 2, y2: y + 1.4, stroke: '#f6e3c2', 'stroke-width': 1.2, opacity: .9 }, g);
+    [[10, 3.6, 70], [52, 6.4, 58], [96, 4.6, 54], [30, 9, 86], [124, 8.4, 30]].forEach(function (q) { el('line', { x1: x + q[0], y1: y + q[1], x2: x + q[0] + q[2], y2: y + q[1] + .5, stroke: '#a67c4c', 'stroke-width': .6, opacity: .55 }, g); });
+  }
+  function escurridor(g) {
+    var x = ESC.x, w = ESC.w, y = EMBY - 16, h = ESC.h;
+    el('rect', { x: x + 4, y: y + 7, width: w, height: h + 2, rx: 3, fill: '#1d2a35', opacity: .2, filter: 'url(#fS2)' }, g);
+    [x + 22, x + w - 22].forEach(function (bx) {   // escuadras de acero atornilladas a la pared
+      el('rect', { x: bx - 3, y: y + h + 3, width: 9, height: 40, rx: 1.5, fill: '#1d2a35', opacity: .14, filter: 'url(#fS2)' }, g);
+      el('rect', { x: bx - 5, y: y + h, width: 10, height: 40, rx: 1.5, fill: 'url(#gAcero)', stroke: '#7d8a95', 'stroke-width': .8 }, g);
+      [12, 30].forEach(function (dy) { el('circle', { cx: bx, cy: y + h + dy, r: 2.3, fill: '#c9d1d7', stroke: '#6f7c86', 'stroke-width': .6 }, g); el('line', { x1: bx - 1.5, y1: y + h + dy + .9, x2: bx + 1.5, y2: y + h + dy - .9, stroke: '#5f6c76', 'stroke-width': .7 }, g); });
+    });
+    tablaRepisa(g);
   }
 
   // ===== Cartel del encargo =====
@@ -256,30 +273,44 @@
     }
   }
   function frasco(g) {
-    var cx = FR, bw = 132, base = APOYO, bh = 150, ty = base - bh;
-    sombra(g, cx, bw + 10, .3);
-    if (lab.abierto) {   // la tapa espera detrás del frasco
-      el('rect', { x: cx - bw / 2 - 26, y: base - 30, width: 96, height: 30, rx: 4, fill: '#1b2228', stroke: '#0b0f12' }, g);
-      for (var j = 0; j < 5; j++) el('line', { x1: cx - bw / 2 - 21 + j * 6.2, y1: base - 27, x2: cx - bw / 2 - 21 + j * 6.2, y2: base - 3, stroke: '#3d4850', opacity: .8 }, g);
-      el('rect', { x: cx - bw / 2 - 26, y: base - 30, width: 96, height: 4, rx: 2, fill: '#59656e' }, g);
+    var cx = FR, bw = 132, base = APOYO, bh = 150, ty = base - bh, x0 = cx - bw / 2;
+    sombra(g, cx, bw + 10, .34);
+    function tapa(x, y, n) {   // tapa negra de rosca, estriada
+      el('rect', { x: x, y: y, width: 96, height: 30, rx: 4, fill: 'url(#gTapaN)', stroke: '#06080a' }, g);
+      for (var i = 0; i < n; i++) { el('line', { x1: x + 5 + i * 6.2, y1: y + 5, x2: x + 5 + i * 6.2, y2: y + 28, stroke: '#000', opacity: .5 }, g); el('line', { x1: x + 6.2 + i * 6.2, y1: y + 5, x2: x + 6.2 + i * 6.2, y2: y + 28, stroke: '#8b98a2', opacity: .22 }, g); }
+      el('rect', { x: x + 1, y: y + 1, width: 94, height: 3.6, rx: 2, fill: '#7a8791', opacity: .8 }, g);
+      el('rect', { x: x + 14, y: y + 6, width: 9, height: 21, rx: 3, fill: '#fff', opacity: .16 }, g);
     }
-    var cuerpo = 'M' + (cx - bw / 2 + 8) + ' ' + base + ' Q' + (cx - bw / 2) + ' ' + base + ' ' + (cx - bw / 2) + ' ' + (base - 8) + ' L' + (cx - bw / 2) + ' ' + (ty + 26) + ' Q' + (cx - bw / 2) + ' ' + (ty + 8) + ' ' + (cx - 44) + ' ' + (ty + 4) + ' L' + (cx - 44) + ' ' + (ty - 6) + ' L' + (cx + 44) + ' ' + (ty - 6) + ' L' + (cx + 44) + ' ' + (ty + 4) + ' Q' + (cx + bw / 2) + ' ' + (ty + 8) + ' ' + (cx + bw / 2) + ' ' + (ty + 26) + ' L' + (cx + bw / 2) + ' ' + (base - 8) + ' Q' + (cx + bw / 2) + ' ' + base + ' ' + (cx + bw / 2 - 8) + ' ' + base + ' Z';
-    el('path', { d: cuerpo, fill: 'url(#gTopacio)', stroke: '#3a1c06' }, g);
-    el('rect', { x: cx - bw / 2 + 9, y: ty + 22, width: 6, height: bh - 36, rx: 3, fill: '#f3c58d', opacity: .55 }, g);
+    if (lab.abierto) tapa(x0 - 26, base - 30, 5);   // la tapa espera detrás del frasco
+    var cuerpo = 'M' + (x0 + 8) + ' ' + base + ' Q' + x0 + ' ' + base + ' ' + x0 + ' ' + (base - 8) + ' L' + x0 + ' ' + (ty + 26) + ' Q' + x0 + ' ' + (ty + 8) + ' ' + (cx - 44) + ' ' + (ty + 4) + ' L' + (cx - 44) + ' ' + (ty - 6) + ' L' + (cx + 44) + ' ' + (ty - 6) + ' L' + (cx + 44) + ' ' + (ty + 4) + ' Q' + (cx + bw / 2) + ' ' + (ty + 8) + ' ' + (cx + bw / 2) + ' ' + (ty + 26) + ' L' + (cx + bw / 2) + ' ' + (base - 8) + ' Q' + (cx + bw / 2) + ' ' + base + ' ' + (cx + bw / 2 - 8) + ' ' + base + ' Z';
+    var cp = el('clipPath', { id: 'cFrasco' }, dyn); el('path', { d: cuerpo }, cp);
+    el('path', { d: cuerpo, fill: 'url(#gTopacio)' }, g);
+    var gi = el('g', { 'clip-path': 'url(#cFrasco)' }, g);
+    // el reactivo se adivina a través del vidrio topacio
+    el('path', { d: 'M' + x0 + ' ' + (YSOL + 4) + ' Q' + (cx - 30) + ' ' + (YSOL - 5) + ' ' + cx + ' ' + (YSOL + 1) + ' T' + (x0 + bw) + ' ' + (YSOL + 3) + ' L' + (x0 + bw) + ' ' + base + ' L' + x0 + ' ' + base + ' Z', fill: '#1a1206', opacity: .42 }, gi);
+    el('rect', { x: x0, y: ty - 8, width: bw, height: bh + 8, fill: 'url(#gSomV)' }, gi);
+    el('rect', { x: x0, y: base - 9, width: bw, height: 9, fill: '#e2a15a', opacity: .28 }, gi);   // fondo grueso
+    el('line', { x1: x0 + 10, y1: base - 9, x2: x0 + bw - 10, y2: base - 9, stroke: '#3a1c06', opacity: .5 }, gi);
+    el('rect', { x: x0 + 8, y: ty + 20, width: 7, height: bh - 32, rx: 3.5, fill: '#ffd9a6', opacity: .62 }, gi);
+    el('rect', { x: x0 + 18, y: ty + 26, width: 2.4, height: bh - 46, rx: 1.2, fill: '#ffe9cc', opacity: .4 }, gi);
+    el('rect', { x: x0 + bw - 9, y: ty + 30, width: 3, height: bh - 48, rx: 1.5, fill: '#e9a865', opacity: .4 }, gi);
+    el('path', { d: 'M' + (cx - 40) + ' ' + (ty + 9) + ' Q' + (x0 + 6) + ' ' + (ty + 11) + ' ' + (x0 + 5) + ' ' + (ty + 30), fill: 'none', stroke: '#ffd9a6', 'stroke-width': 2.2, opacity: .5, 'stroke-linecap': 'round' }, gi);
+    el('path', { d: cuerpo, fill: 'none', stroke: '#2b1404', 'stroke-width': 1.2 }, g);
     if (lab.abierto) {   // boca roscada a la vista
-      el('rect', { x: cx - 42, y: ty - 26, width: 84, height: 22, rx: 3, fill: 'url(#gTopacio)', stroke: '#3a1c06' }, g);
-      [0, 1, 2].forEach(function (i) { el('line', { x1: cx - 42, y1: ty - 21 + i * 6, x2: cx + 42, y2: ty - 19 + i * 6, stroke: '#3a1c06', opacity: .55 }, g); });
-      el('ellipse', { cx: cx, cy: ty - 26, rx: 42, ry: 3.5, fill: '#2a1305', stroke: '#6b3610' }, g);
-    } else {
-      el('rect', { x: cx - 48, y: ty - 34, width: 96, height: 30, rx: 4, fill: '#1b2228', stroke: '#0b0f12' }, g);
-      for (var i = 0; i < 15; i++) el('line', { x1: cx - 43 + i * 6.2, y1: ty - 31, x2: cx - 43 + i * 6.2, y2: ty - 7, stroke: '#3d4850', opacity: .8 }, g);
-      el('rect', { x: cx - 48, y: ty - 34, width: 96, height: 4, rx: 2, fill: '#59656e' }, g);
-    }
+      el('rect', { x: cx - 42, y: ty - 26, width: 84, height: 22, rx: 3, fill: 'url(#gTopacio)', stroke: '#2b1404' }, g);
+      [0, 1, 2].forEach(function (i) { el('line', { x1: cx - 42, y1: ty - 21 + i * 6, x2: cx + 42, y2: ty - 19 + i * 6, stroke: '#2b1404', 'stroke-width': 1.6, opacity: .55 }, g); el('line', { x1: cx - 40, y1: ty - 22.4 + i * 6, x2: cx + 40, y2: ty - 20.4 + i * 6, stroke: '#f0b87a', 'stroke-width': .8, opacity: .55 }, g); });
+      el('rect', { x: cx - 36, y: ty - 24, width: 5, height: 18, rx: 2, fill: '#ffd9a6', opacity: .5 }, g);
+      el('ellipse', { cx: cx, cy: ty - 26, rx: 42, ry: 3.6, fill: '#1c0d03', stroke: '#7a4317' }, g);
+      el('path', { d: 'M' + (cx - 40) + ' ' + (ty - 26.6) + ' Q' + cx + ' ' + (ty - 31) + ' ' + (cx + 40) + ' ' + (ty - 26.6), fill: 'none', stroke: '#e9a865', 'stroke-width': 1, opacity: .7 }, g);
+    } else tapa(cx - 48, ty - 34, 15);
+    // etiqueta de papel, curvada con el frasco
     el('rect', { x: cx - 58, y: ty + 24, width: 116, height: 112, rx: 2, fill: '#fdfdfb', stroke: '#c9d0d5' }, g);
-    txt(g, cx, ty + 45, REACTIVO.formula, { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#14202b', 'letter-spacing': -.2 });
-    txt(g, cx, ty + 64, '249,69 g/mol', { 'text-anchor': 'middle', 'font-size': 15, fill: '#1e2b36', 'letter-spacing': -.2 });
-    el('line', { x1: cx - 50, y1: ty + 72, x2: cx + 50, y2: ty + 72, stroke: '#14202b', 'stroke-width': .8 }, g);
-    ghs(g, cx - 24, ty + 103, 21, '!'); ghs(g, cx + 24, ty + 103, 21, 'amb');
+    el('rect', { x: cx - 58, y: ty + 24, width: 116, height: 7, rx: 2, fill: '#1f5f9e' }, g);
+    txt(g, cx, ty + 50, REACTIVO.formula, { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#14202b', 'letter-spacing': -.2 });
+    txt(g, cx, ty + 68, '249,69 g/mol', { 'text-anchor': 'middle', 'font-size': 15, fill: '#1e2b36', 'letter-spacing': -.2 });
+    el('line', { x1: cx - 50, y1: ty + 75, x2: cx + 50, y2: ty + 75, stroke: '#14202b', 'stroke-width': .8 }, g);
+    ghs(g, cx - 24, ty + 105, 20, '!'); ghs(g, cx + 24, ty + 105, 20, 'amb');
+    el('rect', { x: cx - 58, y: ty + 24, width: 116, height: 112, rx: 2, fill: 'url(#gCurva)' }, g);
   }
   function sieteSeg(g, x, y, s, w, h, t) {
     var SEG = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg', '-': 'g', ' ': '' };
@@ -303,7 +334,11 @@
     el('rect', { x: -2, y: -2.2, width: 150, height: 4.4, rx: 2.2, fill: 'url(#gEsp)', stroke: '#6b7883', 'stroke-width': .7 }, e);
     el('path', { d: 'M0 -2.2 L-10 -6.5 L-36 -7.5 Q-43 0 -36 7.5 L-10 6.5 L0 2.2 Z', fill: 'url(#gEsp)', stroke: '#6b7883', 'stroke-width': .8, 'stroke-linejoin': 'round' }, e);
     el('path', { d: 'M146 -2.2 L156 -5 L186 -5 Q190 0 186 5 L156 5 L146 2.2 Z', fill: 'url(#gEsp)', stroke: '#6b7883', 'stroke-width': .8, 'stroke-linejoin': 'round' }, e);
-    el('line', { x1: -34, y1: -4.6, x2: -12, y2: -4, stroke: '#fff', 'stroke-width': 1.2, opacity: .9, 'stroke-linecap': 'round' }, e);
+    el('ellipse', { cx: -24, cy: .6, rx: 11, ry: 4.4, fill: '#8693a0', opacity: .35 }, e);
+    el('line', { x1: -34, y1: -4.6, x2: -12, y2: -4, stroke: '#fff', 'stroke-width': 1.3, opacity: .95, 'stroke-linecap': 'round' }, e);
+    el('line', { x1: 4, y1: -1, x2: 144, y2: -1, stroke: '#fff', 'stroke-width': 1.1, opacity: .9, 'stroke-linecap': 'round' }, e);
+    el('line', { x1: 2, y1: 1.6, x2: 146, y2: 1.6, stroke: '#4b5964', 'stroke-width': .8, opacity: .45 }, e);
+    el('line', { x1: 158, y1: -3, x2: 184, y2: -3, stroke: '#fff', 'stroke-width': 1.1, opacity: .9, 'stroke-linecap': 'round' }, e);
     if (carga) cristales(e, -24, -1, carga, 9, 4, 11);
   }
   function balanza(g) {
@@ -314,9 +349,17 @@
     el('path', { d: carc, fill: 'url(#gCarc)' }, g); el('path', { d: carc, fill: 'url(#gCarcLat)' }, g); el('path', { d: carc, fill: 'none', stroke: '#98a4ae' }, g);
     el('path', { d: 'M' + (x0 + 22) + ' ' + (top + 1.5) + ' L' + (x0 + w - 22) + ' ' + (top + 1.5), stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
     el('line', { x1: x0 + 5, y1: top + 22, x2: x0 + w - 5, y2: top + 22, stroke: '#b5bfc7' }, g); el('line', { x1: x0 + 5, y1: top + 23, x2: x0 + w - 5, y2: top + 23, stroke: '#fff' }, g);
+    el('rect', { x: x0 + 9, y: top + 27, width: 3.4, height: 74, rx: 1.7, fill: '#fff', opacity: .85 }, g);
+    el('rect', { x: x0 + w - 11, y: top + 30, width: 2, height: 70, rx: 1, fill: '#fff', opacity: .5 }, g);
+    el('rect', { x: x0 + 4, y: APOYO - 13, width: w - 8, height: 7, rx: 3, fill: '#8f9ba6', opacity: .55 }, g);
+    el('line', { x1: x0 + 8, y1: APOYO - 13, x2: x0 + w - 8, y2: APOYO - 13, stroke: '#fff', opacity: .8 }, g);
+    el('rect', { x: x0 + 10.5, y: top + 30.5, width: w - 21, height: 65, rx: 10, fill: '#fff', opacity: .9 }, g);
     el('rect', { x: x0 + 12, y: top + 32, width: w - 24, height: 62, rx: 9, fill: 'url(#gPanel)' }, g);
+    el('path', { d: 'M' + (x0 + 150) + ' ' + (top + 33) + ' L' + (x0 + w - 70) + ' ' + (top + 33) + ' L' + (x0 + w - 130) + ' ' + (top + 93) + ' L' + (x0 + 90) + ' ' + (top + 93) + ' Z', fill: '#fff', opacity: .045 }, g);
     el('rect', { x: x0 + 20, y: top + 40, width: 192, height: 46, rx: 3, fill: 'url(#gLCD)' }, g);
     el('rect', { x: x0 + 20, y: top + 40, width: 192, height: 46, rx: 3, fill: 'none', stroke: '#0d1114', 'stroke-width': 1.5, opacity: .7 }, g);
+    el('rect', { x: x0 + 20, y: top + 40, width: 192, height: 4, fill: '#000', opacity: .2 }, g); el('rect', { x: x0 + 20, y: top + 40, width: 3, height: 46, fill: '#000', opacity: .12 }, g);
+    el('line', { x1: x0 + 16, y1: top + 93, x2: x0 + w - 16, y2: top + 93, stroke: '#7a8792', opacity: .5 }, g);
     el('path', { d: 'M' + (x0 + 22) + ' ' + (top + 42) + ' L' + (x0 + 210) + ' ' + (top + 42) + ' L' + (x0 + 204) + ' ' + (top + 52) + ' L' + (x0 + 22) + ' ' + (top + 52) + ' Z', fill: '#fff', opacity: .13 }, g);
     sieteSeg(g, x0 + 48, top + 47, lab.bal.on ? coma(lectura(), 2) : null, 17, 32, 3.8);
     if (lab.bal.on) {
@@ -328,23 +371,28 @@
       var k = el('g', { role: 'button', tabindex: 0, 'aria-label': t[0] === 'ON' ? 'Encender o apagar la balanza' : 'Tarar la balanza', 'data-tecla': t[2], style: 'cursor:pointer' }, g);
       el('rect', { x: t[1], y: top + 45, width: 48, height: 38, rx: 6, fill: '#0c1115' }, k);
       el('rect', { x: t[1], y: top + 43, width: 48, height: 38, rx: 6, fill: 'url(#gTecla)', stroke: '#005a80', 'stroke-width': 2 }, k);
+      el('rect', { x: t[1] + 3, y: top + 45, width: 42, height: 5, rx: 2.5, fill: '#fff', opacity: .9 }, k);
       txt(k, t[1] + 24, top + 67.5, t[0], { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#14202b' });
     });
     txt(g, x0 + 18, top + 17, 'Máx 200 g', { 'font-size': 15, fill: '#3a4855' }); txt(g, x0 + 104, top + 17, 'd = 0,01 g', { 'font-size': 15, fill: '#3a4855' });
     el('circle', { cx: x0 + w - 24, cy: top + 12, r: 6.5, fill: '#dcebdf', stroke: '#7f8c97' }, g); el('circle', { cx: x0 + w - 23, cy: top + 11.4, r: 2.1, fill: '#fff', stroke: '#93a79a', 'stroke-width': .5 }, g);
-    el('rect', { x: cx - 24, y: top - 11, width: 48, height: 11, fill: '#5c6872' }, g);
+    el('rect', { x: cx - 98, y: top + 1, width: 196, height: 7, rx: 3, fill: '#1d2a35', opacity: .13, filter: 'url(#fS2)' }, g);
+    el('rect', { x: cx - 24, y: top - 11, width: 48, height: 11, fill: 'url(#gTapaN)' }, g);
     el('rect', { x: cx - 104, y: top - 21, width: 208, height: 11, rx: 3, fill: 'url(#gAcero)' }, g);
     el('rect', { x: cx - 104, y: top - 21, width: 208, height: 11, rx: 3, fill: 'url(#gAceroV)' }, g);
-    el('rect', { x: cx - 104, y: top - 21, width: 208, height: 11, rx: 3, fill: 'none', stroke: '#7d8a95', 'stroke-width': .9 }, g);
+    el('rect', { x: cx - 104, y: top - 21, width: 208, height: 11, rx: 3, fill: 'none', stroke: '#6f7c87', 'stroke-width': .9 }, g);
+    el('line', { x1: cx - 100, y1: top - 19.6, x2: cx + 100, y2: top - 19.6, stroke: '#fff', 'stroke-width': 1.2, opacity: .9 }, g);
+    el('line', { x1: cx - 101, y1: top - 11.4, x2: cx + 101, y2: top - 11.4, stroke: '#4b5964', 'stroke-width': 1, opacity: .5 }, g);
   }
   function vidrio(g0, cx, yv, rot, aire) {
-    var g = rot ? el('g', { transform: 'rotate(' + rot + ' ' + cx + ' ' + yv + ')' }, g0) : g0;
-    var vr = 'M' + (cx - 80) + ' ' + (yv - 15) + ' Q' + cx + ' ' + (yv + 13) + ' ' + (cx + 80) + ' ' + (yv - 15), v = lab.vid;
-    if (!rot && !aire) el('ellipse', { cx: cx, cy: yv + 1, rx: 30, ry: 2, fill: '#141c23', opacity: .32, filter: 'url(#fS2)' }, g);
+    var g = rot ? el('g', { transform: 'rotate(' + rot + ' ' + cx + ' ' + yv + ')' }, g0) : g0, v = lab.vid;
+    var luna = 'M' + (cx - 80) + ' ' + (yv - 15) + ' Q' + cx + ' ' + (yv + 13) + ' ' + (cx + 80) + ' ' + (yv - 15) + ' Q' + cx + ' ' + (yv + 6.4) + ' ' + (cx - 80) + ' ' + (yv - 15) + ' Z';
+    if (!rot && !aire) { el('ellipse', { cx: cx, cy: yv + 1.4, rx: 34, ry: 2.4, fill: '#141c23', opacity: .34, filter: 'url(#fS2)' }, g); el('ellipse', { cx: cx + 6, cy: yv + 2.6, rx: 22, ry: 1.2, fill: '#fff', opacity: .5 }, g); }
     if (v.ms > 0.004) { var n = clamp(Math.round(v.ms * 60), 3, 420), a = clamp(6 + 11 * Math.sqrt(v.ms), 6, 46), h = clamp(3 + 6 * Math.sqrt(v.ms), 3, 26); cristales(g, cx, yv - 3.5, n, a, h, 7); }
     if (v.mojado) [[-20, -6], [-6, -3], [12, -4], [26, -7]].forEach(function (q) { el('ellipse', { cx: cx + q[0], cy: yv + q[1], rx: 3.4, ry: 1.5, fill: '#cfe6f6', stroke: '#7fa9c6', 'stroke-width': .6 }, g); });
-    el('path', { d: vr, fill: 'none', stroke: '#7f9db2', 'stroke-width': 4.2, 'stroke-linecap': 'round', opacity: .75 }, g);
-    el('path', { d: vr, fill: 'none', stroke: '#f4fafd', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, g);
+    el('path', { d: luna, fill: '#d3e2eb', opacity: .82, stroke: '#4f6f85', 'stroke-width': .9, 'stroke-linejoin': 'round' }, g);
+    el('path', { d: 'M' + (cx - 62) + ' ' + (yv - 9.6) + ' Q' + (cx - 30) + ' ' + (yv + .6) + ' ' + (cx - 6) + ' ' + (yv + 1.3), fill: 'none', stroke: '#fff', 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: .95 }, g);
+    el('path', { d: 'M' + (cx + 30) + ' ' + (yv - 1.4) + ' Q' + (cx + 52) + ' ' + (yv - 5.4) + ' ' + (cx + 66) + ' ' + (yv - 9.8), fill: 'none', stroke: '#fff', 'stroke-width': 1, 'stroke-linecap': 'round', opacity: .7 }, g);
   }
   function lavador(g, tr) {
     var cx = LX, bw = 118, base = APOYO, bh = 226, ty = base - bh, gg = el('g', tr ? { transform: tr } : {}, g);
@@ -352,54 +400,86 @@
     var cp = el('clipPath', { id: 'cFr' }, dyn); el('path', { d: cuerpo }, cp);
     el('path', { d: cuerpo, fill: 'url(#gPE)', opacity: .92 }, gg);
     var gi = el('g', { 'clip-path': 'url(#cFr)' }, gg), yw = base - bh * clamp(lab.lav / 500, .04, 1);
-    el('rect', { x: cx - bw / 2, y: yw, width: bw, height: base - yw, fill: '#4f9bd6', opacity: .26 }, gi);
+    el('rect', { x: cx - bw / 2, y: yw, width: bw, height: base - yw, fill: '#4f9bd6', opacity: .2 }, gi);
+    el('rect', { x: cx - bw / 2, y: yw, width: bw, height: base - yw, fill: 'url(#gAgua)' }, gi);
+    el('ellipse', { cx: cx, cy: yw + 1.5, rx: bw / 2 - 3, ry: 3, fill: '#eaf5fc', opacity: .55 }, gi);
     el('path', { d: 'M' + (cx - bw / 2) + ' ' + yw + ' Q' + cx + ' ' + (yw + 3) + ' ' + (cx + bw / 2) + ' ' + yw, fill: 'none', stroke: '#2f76b4', 'stroke-width': 1.4, opacity: .6 }, gi);
     el('line', { x1: cx + 3, y1: ty, x2: cx + 9, y2: base - 12, stroke: '#8fa2b1', 'stroke-width': 5, opacity: .33 }, gi);
     el('rect', { x: cx - bw / 2 + 13, y: ty + 40, width: 7, height: bh - 64, rx: 3.5, fill: '#fff', opacity: .9 }, gi);
-    el('path', { d: cuerpo, fill: 'none', stroke: '#8496a3', 'stroke-width': 1.1 }, gg);
+    el('rect', { x: cx - bw / 2, y: ty - 6, width: bw, height: bh + 6, fill: 'url(#gSomV)', opacity: .32 }, gi);
+    el('rect', { x: cx - bw / 2 + 24, y: ty + 46, width: 3, height: bh - 80, rx: 1.5, fill: '#fff', opacity: .55 }, gi);
+    el('rect', { x: cx + bw / 2 - 12, y: ty + 50, width: 4, height: bh - 80, rx: 2, fill: '#fff', opacity: .4 }, gi);
+    el('path', { d: 'M' + (cx - 30) + ' ' + (ty + 12) + ' Q' + (cx - bw / 2 + 6) + ' ' + (ty + 20) + ' ' + (cx - bw / 2 + 5) + ' ' + (ty + 46), fill: 'none', stroke: '#fff', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: .8 }, gi);
+    el('rect', { x: cx - bw / 2, y: base - 7, width: bw, height: 7, fill: '#8ea3b3', opacity: .3 }, gi);
+    el('path', { d: cuerpo, fill: 'none', stroke: '#74889a', 'stroke-width': 1.2 }, gg);
     el('rect', { x: cx - 46, y: base - 150, width: 92, height: 62, rx: 3, fill: '#fff', stroke: '#1f5f9e', 'stroke-width': 1.6 }, gg);
     el('rect', { x: cx - 46, y: base - 150, width: 92, height: 9, fill: '#1f5f9e' }, gg);
     txt(gg, cx, base - 119, 'AGUA', { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, 'letter-spacing': 1.2, fill: '#14305c' });
     txt(gg, cx, base - 100, 'destilada', { 'text-anchor': 'middle', 'font-size': 15, fill: '#14305c' });
+    el('rect', { x: cx - 46, y: base - 150, width: 92, height: 62, rx: 3, fill: 'url(#gCurva)', opacity: .7 }, gg);
     el('rect', { x: cx - 29, y: ty - 34, width: 58, height: 32, rx: 4, fill: 'url(#gTapon)', stroke: '#123f6b' }, gg);
-    for (var i = 0; i < 9; i++) el('line', { x1: cx - 24 + i * 6, y1: ty - 31, x2: cx - 24 + i * 6, y2: ty - 5, stroke: '#0f3a63', opacity: .45 }, gg);
+    for (var i = 0; i < 9; i++) { el('line', { x1: cx - 24 + i * 6, y1: ty - 29, x2: cx - 24 + i * 6, y2: ty - 5, stroke: '#0b2c4d', opacity: .55 }, gg); el('line', { x1: cx - 23 + i * 6, y1: ty - 29, x2: cx - 23 + i * 6, y2: ty - 5, stroke: '#8cc4ee', opacity: .3 }, gg); }
+    el('rect', { x: cx - 28, y: ty - 33, width: 56, height: 3.4, rx: 1.7, fill: '#9fd0f2', opacity: .7 }, gg);
     var tb = 'M' + cx + ' ' + (ty - 34) + ' L' + cx + ' ' + (ty - 70) + ' Q' + cx + ' ' + (ty - 86) + ' ' + (cx - 16) + ' ' + (ty - 84) + ' L' + (cx - 64) + ' ' + (ty - 72);
     el('path', { d: tb, fill: 'none', stroke: '#93a4b1', 'stroke-width': 8, 'stroke-linecap': 'round' }, gg);
     el('path', { d: tb, fill: 'none', stroke: '#e9eef2', 'stroke-width': 6, 'stroke-linecap': 'round' }, gg);
+    el('path', { d: 'M' + (cx - 1.6) + ' ' + (ty - 38) + ' L' + (cx - 1.6) + ' ' + (ty - 70) + ' Q' + (cx - 2) + ' ' + (ty - 84.5) + ' ' + (cx - 16) + ' ' + (ty - 85.6) + ' L' + (cx - 60) + ' ' + (ty - 74.6), fill: 'none', stroke: '#fff', 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: .95 }, gg);
     el('path', { d: 'M' + (cx - 62) + ' ' + (ty - 76.5) + ' L' + (cx - 86) + ' ' + (ty - 66) + ' L' + (cx - 64) + ' ' + (ty - 68) + ' Z', fill: '#e9eef2', stroke: '#93a4b1', 'stroke-linejoin': 'round' }, gg);
   }
   var LAV_PUNTA = [LX - 86, APOYO - 226 - 66];
+  function varillaSeg(g, xa, ya, xb, yb, dentro) {   // varilla maciza de vidrio; bajo el líquido se ve desplazada y más gruesa
+    var w = dentro ? 7.4 : 6.2;
+    el('line', { x1: xa, y1: ya, x2: xb, y2: yb, stroke: dentro ? '#4f7fa8' : '#5f7f95', 'stroke-width': w, 'stroke-linecap': 'round', opacity: .85 }, g);
+    el('line', { x1: xa, y1: ya, x2: xb, y2: yb, stroke: dentro ? '#d6e8f5' : '#e9f1f5', 'stroke-width': w - 2.2, 'stroke-linecap': 'round' }, g);
+    el('line', { x1: xa - 1, y1: ya, x2: xb - 1, y2: yb, stroke: '#fff', 'stroke-width': 1.3, 'stroke-linecap': 'round', opacity: .95 }, g);
+  }
   function vaso(g, tr, sinVarilla, t) {
     var cx = VX, r = VR, ty = VTOP, gg = el('g', tr ? { transform: tr } : {}, g), v = lab.vaso;
     var cuerpo = 'M' + (cx - r - 7) + ' ' + (ty - 2) + ' Q' + (cx - r) + ' ' + ty + ' ' + (cx - r) + ' ' + (ty + 8) + ' L' + (cx - r) + ' ' + (APOYO - 10) + ' Q' + (cx - r) + ' ' + APOYO + ' ' + (cx - r + 10) + ' ' + APOYO + ' L' + (cx + r - 10) + ' ' + APOYO + ' Q' + (cx + r) + ' ' + APOYO + ' ' + (cx + r) + ' ' + (APOYO - 10) + ' L' + (cx + r) + ' ' + (ty + 8) + ' Q' + (cx + r) + ' ' + ty + ' ' + (cx + r + 4) + ' ' + (ty - 2);
     var cp = el('clipPath', { id: 'cVaso' }, dyn); el('path', { d: cuerpo + ' Z' }, cp);
-    var gi = el('g', { 'clip-path': 'url(#cVaso)' }, gg);
+    el('path', { d: cuerpo + ' Z', fill: '#f3f7f9', opacity: .4 }, gg);
+    var gi = el('g', { 'clip-path': 'url(#cVaso)' }, gg), yl = null;
     if (v.vw > 0.05 && t == null) {
-      var yl = APOYO - 6 - v.vw * 1.02, c = v.vw > 0 ? v.ms * v.dis / v.vw : 0;
-      el('rect', { x: cx - r, y: yl, width: 2 * r, height: APOYO - yl, fill: '#cfe6f6', opacity: .42 }, gi);
+      yl = APOYO - 7 - v.vw * 1.02; var c = v.vw > 0 ? v.ms * v.dis / v.vw : 0;
+      el('rect', { x: cx - r, y: yl, width: 2 * r, height: APOYO - yl, fill: '#cfe6f6', opacity: .45 }, gi);
       el('rect', { x: cx - r, y: yl, width: 2 * r, height: APOYO - yl, fill: '#2f8fdc', opacity: alfa(c) }, gi);
-      el('ellipse', { cx: cx, cy: yl, rx: r, ry: 2.2, fill: '#eaf5fc', opacity: .7 }, gi);
-      el('line', { x1: cx - r, y1: yl, x2: cx + r, y2: yl, stroke: '#3b6c98', 'stroke-width': .8, opacity: .7 }, gi);
+      el('rect', { x: cx - r, y: yl, width: 2 * r, height: APOYO - yl, fill: 'url(#gLiqH)' }, gi);
     } else if (v.vw > 0.05) {   // mientras se vierte: lo que queda, hacia el pico
       el('rect', { x: cx - r, y: ty, width: 2 * r * (1 - t) * .55 + 6, height: VH, fill: '#2f8fdc', opacity: alfa(v.ms * v.dis / v.vw) * .8 + .1 }, gi);
     }
     var solido = v.ms * (1 - v.dis);
-    if (solido > 0.004) cristales(gi, cx, APOYO - 3, clamp(Math.round(solido * 60), 3, 300), 40, clamp(3 + 5 * Math.sqrt(solido), 3, 18), 23);
+    if (solido > 0.004) cristales(gi, cx, APOYO - 9, clamp(Math.round(solido * 60), 3, 300), 38, clamp(3 + 5 * Math.sqrt(solido), 3, 18), 23);
     if (lab.vertidos > 0 && v.vw < 3 && t == null) {   // gotas que mojan el vaso: azules si aún llevan soluto
       var cg = v.vw > 0 ? v.ms / Math.max(v.vw, .2) : 0, azul = cg > 0.0008;
-      [[-36, -34], [28, -70], [10, -22], [-30, -78], [36, -30]].forEach(function (q, i) { if (i < 3 || azul) el('ellipse', { cx: cx + q[0], cy: APOYO + q[1], rx: 2.8, ry: 4, fill: azul ? '#4aa3e4' : '#d6ebf8', stroke: azul ? '#2f76b4' : '#8db4cf', 'stroke-width': .6, opacity: azul ? clamp(.35 + cg * 12, .35, .9) : 1 }, gi); });
-      if (azul) el('rect', { x: cx - r, y: APOYO - 7, width: 2 * r, height: 7, fill: '#3f9ade', opacity: clamp(.25 + cg * 10, .25, .7) }, gi);
+      [[-36, -34], [28, -70], [10, -22], [-30, -78], [36, -30]].forEach(function (q, i) { if (i < 3 || azul) { el('ellipse', { cx: cx + q[0], cy: APOYO + q[1], rx: 2.8, ry: 4, fill: azul ? '#4aa3e4' : '#d6ebf8', stroke: azul ? '#2f76b4' : '#8db4cf', 'stroke-width': .6, opacity: azul ? clamp(.35 + cg * 12, .35, .9) : 1 }, gi); el('circle', { cx: cx + q[0] - .8, cy: APOYO + q[1] - 1.4, r: .8, fill: '#fff', opacity: .9 }, gi); } });
+      if (azul) el('rect', { x: cx - r, y: APOYO - 11, width: 2 * r, height: 5, fill: '#3f9ade', opacity: clamp(.25 + cg * 10, .25, .7) }, gi);
     }
     if (!sinVarilla) {
       var a = lab.hold === 'remover' ? Math.sin(performance.now() / 70) * 12 : 0;
-      var x1 = cx - 34 + a, y1 = APOYO - 5, x2 = cx + 62 - a * .6, y2 = ty - 66;
+      var x1 = cx - 34 + a, y1 = APOYO - 11, x2 = cx + 62 - a * .6, y2 = ty - 66;
       if (drag && drag.tipo === 'varilla') { x2 = clamp(drag.x, cx - 26, cx + 84); x1 = clamp(cx - 34 - (x2 - cx - 62) * .55, cx - 42, cx + 42); }
-      el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#7f9db2', 'stroke-width': 6.4, 'stroke-linecap': 'round', opacity: .8 }, gg);
-      el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#f2f8fb', 'stroke-width': 3.6, 'stroke-linecap': 'round' }, gg);
+      if (yl != null && yl < y1 - 6) { var s = (yl - y1) / (y2 - y1), xs = x1 + (x2 - x1) * s; varillaSeg(gg, x1 + 3.5, y1, xs + 3.5, yl, true); varillaSeg(gg, xs, yl, x2, y2); }
+      else varillaSeg(gg, x1, y1, x2, y2);
     }
-    el('rect', { x: cx - r, y: ty, width: 2 * r, height: VH, fill: 'url(#gVidrio)', opacity: .75 }, gg);
-    el('path', { d: cuerpo, fill: 'none', stroke: '#5f7d92', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, gg);
-    for (var q = 20; q <= 80; q += 20) { var y = APOYO - 6 - q * 1.02; el('line', { x1: cx - 20, y1: y, x2: cx + 4, y2: y, stroke: '#14305c', 'stroke-width': 1.2 }, gg); txt(gg, cx + 8, y + 5, String(q), { 'font-size': 13, 'font-weight': 700, fill: '#14305c' }); }
+    if (yl != null) {   // superficie del líquido, con el menisco subiendo por las paredes
+      el('ellipse', { cx: cx, cy: yl, rx: r - 2, ry: 2.4, fill: '#eef7fd', opacity: .75 }, gi);
+      el('path', { d: 'M' + (cx - r + 1) + ' ' + (yl - 3.4) + ' Q' + (cx - r + 2) + ' ' + yl + ' ' + (cx - r + 9) + ' ' + yl + ' L' + (cx + r - 9) + ' ' + yl + ' Q' + (cx + r - 2) + ' ' + yl + ' ' + (cx + r - 1) + ' ' + (yl - 3.4), fill: 'none', stroke: '#2f6396', 'stroke-width': .9, opacity: .75 }, gi);
+    }
+    // vidrio: paredes con grosor, fondo grueso y reflejos
+    el('rect', { x: cx - r, y: ty, width: 2 * r, height: VH, fill: 'url(#gVidrio)', opacity: .8 }, gi);
+    el('path', { d: 'M' + (cx - r) + ' ' + (APOYO - 12) + ' Q' + cx + ' ' + (APOYO - 4.5) + ' ' + (cx + r) + ' ' + (APOYO - 12) + ' L' + (cx + r) + ' ' + APOYO + ' L' + (cx - r) + ' ' + APOYO + ' Z', fill: '#c6d8e3', opacity: .78 }, gi);
+    el('path', { d: 'M' + (cx - r + 3) + ' ' + (APOYO - 11) + ' Q' + cx + ' ' + (APOYO - 4.5) + ' ' + (cx + r - 3) + ' ' + (APOYO - 11), fill: 'none', stroke: '#5b7c92', 'stroke-width': 1, opacity: .75 }, gi);
+    el('line', { x1: cx - r + 14, y1: APOYO - 2.2, x2: cx + r - 14, y2: APOYO - 2.2, stroke: '#fff', 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: .95 }, gi);
+    [cx - r + 3.2, cx + r - 3.2].forEach(function (x) { el('line', { x1: x, y1: ty + 5, x2: x, y2: APOYO - 12, stroke: '#7f9bae', 'stroke-width': .8, opacity: .6 }, gi); });
+    el('rect', { x: cx - r + 7.5, y: ty + 12, width: 4.4, height: VH - 34, rx: 2.2, fill: '#fff', opacity: .9 }, gi);
+    el('rect', { x: cx + r - 10, y: ty + 20, width: 1.8, height: VH - 50, rx: .9, fill: '#fff', opacity: .6 }, gi);
+    el('path', { d: cuerpo, fill: 'none', stroke: '#48667c', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, gg);
+    // borde rebordeado con pico
+    el('path', { d: 'M' + (cx - r - 8) + ' ' + (ty - 3.2) + ' Q' + (cx - r - 2) + ' ' + (ty - 3.6) + ' ' + (cx - r + 4) + ' ' + (ty - 1.6) + ' L' + (cx + r + 3) + ' ' + (ty - 1.6) + ' Q' + (cx + r + 5.6) + ' ' + (ty - 1.6) + ' ' + (cx + r + 5.6) + ' ' + (ty + .6) + ' Q' + (cx + r + 5.6) + ' ' + (ty + 2.6) + ' ' + (cx + r + 2) + ' ' + (ty + 2.6) + ' L' + (cx - r + 1) + ' ' + (ty + 2.6) + ' Q' + (cx - r - 4) + ' ' + (ty + 1.6) + ' ' + (cx - r - 8) + ' ' + (ty - .4) + ' Z', fill: '#e6eff4', stroke: '#48667c', 'stroke-width': 1, 'stroke-linejoin': 'round' }, gg);
+    el('line', { x1: cx - r + 6, y1: ty - .2, x2: cx + r - 2, y2: ty - .2, stroke: '#fff', 'stroke-width': 1.2, 'stroke-linecap': 'round' }, gg);
+    // graduación esmaltada
+    for (var q = 20; q <= 100; q += 20) { var y = APOYO - 7 - q * 1.02; el('line', { x1: cx - 20, y1: y, x2: cx + 4, y2: y, stroke: '#14305c', 'stroke-width': 1.2 }, gg); if (q < 100) el('line', { x1: cx - 12, y1: y - 10.2, x2: cx + 4, y2: y - 10.2, stroke: '#14305c', 'stroke-width': .8 }, gg); txt(gg, cx + 8, y + 5, String(q), { 'font-size': 13, 'font-weight': 700, fill: '#14305c' }); }
+    txt(gg, cx + 8, APOYO - 7 - 115, 'mL', { 'font-size': 13, 'font-weight': 700, fill: '#14305c' });
   }
   function perfil(x, ya, rin) { return ya - RISE * Math.cosh((x - PX) / LAM) / Math.cosh(rin / LAM); }
   function menisco(g, X, Y, ya, rin, e, id, relleno) {
@@ -445,16 +525,32 @@
         el('rect', { x: PX - RB, y: yc + 40, width: 9, height: APOYO - yc - 40, fill: '#0f4f9a', opacity: .16 * (col.medio > .1 ? 1 : 0) }, gi);
       }
     }
-    el('path', { d: 'M' + (PX - RB + 13) + ' ' + (yc + .45 * MZ.hb) + ' Q' + (PX - RB + 9) + ' ' + (APOYO - .28 * MZ.hb) + ' ' + (PX - .6 * RB) + ' ' + (APOYO - 12), fill: 'none', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .8 }, gg);
-    el('path', { d: 'M' + (PX + RB - 10) + ' ' + (yc + .55 * MZ.hb) + ' Q' + (PX + RB - 7) + ' ' + (APOYO - .3 * MZ.hb) + ' ' + (PX + .64 * RB) + ' ' + (APOYO - 16), fill: 'none', stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: .55 }, gg);
-    el('path', { d: 'M' + (PX - .48 * RB) + ' ' + (APOYO - 5) + ' L' + (PX + .48 * RB) + ' ' + (APOYO - 5), stroke: '#c7d8e3', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: .9 }, gg);
-    el('path', { d: 'M' + (PX - .42 * RB) + ' ' + (APOYO - 6.5) + ' L' + (PX + .42 * RB) + ' ' + (APOYO - 6.5), stroke: '#fff', 'stroke-width': 1, 'stroke-linecap': 'round', opacity: .9 }, gg);
-    el('rect', { x: PX - ro + 3.5, y: yT + 6, width: 2.6, height: yc - yT - 8, rx: 1.3, fill: '#fff', opacity: .85 }, gg);
-    el('path', { d: MZ.forma(0), fill: 'none', stroke: '#4f6c81', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, gg);
+    // vidrio: bordes más oscuros, fondo grueso y reflejos de la ventana
+    var hb = MZ.hb, yf = APOYO - 1.5, xb = .48 * RB;
+    el('path', { d: MZ.forma(0), fill: 'url(#gBulbo)' }, gg);
+    el('path', { d: 'M' + (PX - xb - 14) + ' ' + (yf - 6) + ' Q' + PX + ' ' + (yf - 12) + ' ' + (PX + xb + 14) + ' ' + (yf - 6) + ' L' + (PX + xb + 6) + ' ' + yf + ' L' + (PX - xb - 6) + ' ' + yf + ' Z', fill: '#c4d6e1', opacity: .8 }, gi);
+    el('path', { d: 'M' + (PX - xb - 10) + ' ' + (yf - 6.4) + ' Q' + PX + ' ' + (yf - 12) + ' ' + (PX + xb + 10) + ' ' + (yf - 6.4), fill: 'none', stroke: '#5b7c92', 'stroke-width': 1, opacity: .7 }, gi);
+    el('line', { x1: PX - .4 * RB, y1: yf - 1.6, x2: PX + .4 * RB, y2: yf - 1.6, stroke: '#fff', 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: .95 }, gg);
+    var hl = 'M' + (PX - RB + 12) + ' ' + (yc + .47 * hb) + ' Q' + (PX - RB + 8) + ' ' + (APOYO - .28 * hb) + ' ' + (PX - .62 * RB) + ' ' + (APOYO - 13);
+    el('path', { d: hl, fill: 'none', stroke: '#fff', 'stroke-width': 9, 'stroke-linecap': 'round', opacity: .26 }, gg);
+    el('path', { d: hl, fill: 'none', stroke: '#fff', 'stroke-width': 2.8, 'stroke-linecap': 'round', opacity: .95 }, gg);
+    var wx = PX - ro - (RB - ro) * .56, wy = yc + .33 * hb, ws = RB / 62;   // la ventana, reflejada en el hombro
+    el('path', { d: 'M' + wx + ' ' + wy + ' l' + (10 * ws) + ' ' + (-9 * ws) + ' l' + (4 * ws) + ' ' + (15 * ws) + ' l' + (-10 * ws) + ' ' + (12 * ws) + ' Z', fill: '#fff', opacity: .85 }, gg);
+    el('path', { d: 'M' + (wx + 5 * ws) + ' ' + (wy - 4.5 * ws) + ' l' + (4 * ws) + ' ' + (15 * ws) + ' M' + (wx + 2 * ws) + ' ' + (wy + 8.5 * ws) + ' l' + (10 * ws) + ' ' + (-10 * ws), stroke: '#b9cddb', 'stroke-width': 1, fill: 'none' }, gg);
+    var hr = 'M' + (PX + RB - 9) + ' ' + (yc + .55 * hb) + ' Q' + (PX + RB - 6) + ' ' + (APOYO - .3 * hb) + ' ' + (PX + .66 * RB) + ' ' + (APOYO - 17);
+    el('path', { d: hr, fill: 'none', stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round', opacity: .16 }, gg);
+    el('path', { d: hr, fill: 'none', stroke: '#fff', 'stroke-width': 1.6, 'stroke-linecap': 'round', opacity: .6 }, gg);
+    // cuello: paredes, boca esmerilada y labio
+    el('rect', { x: PX - ro, y: yT + 2, width: 2 * ro, height: yc - yT + 4, fill: 'url(#gVidrio)', opacity: .8 }, gg);
+    el('rect', { x: PX - ro + 1, y: yT + 4, width: 2 * ro - 2, height: 36, fill: '#eef3f6', opacity: .72 }, gg);
+    for (var he = 0; he < 14; he++) el('line', { x1: PX - ro + 2, y1: yT + 6 + he * 2.5, x2: PX + ro - 2, y2: yT + 6 + he * 2.5, stroke: he % 2 ? '#fff' : '#a9bcc9', 'stroke-width': .6, opacity: .55 }, gg);
+    el('path', { d: MZ.forma(0), fill: 'none', stroke: '#3f5f75', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, gg);
     el('path', { d: MZ.forma(3), fill: 'none', stroke: '#8fa9ba', 'stroke-width': .7, opacity: .8 }, gg);
-    el('rect', { x: PX - ro - 2.5, y: yT - 3, width: 2 * ro + 5, height: 7, rx: 3, fill: '#e4edf2', stroke: '#4f6c81', 'stroke-width': 1.2 }, gg);
-    el('rect', { x: PX - ro, y: yT + 4, width: 2 * ro, height: 40, fill: '#dfe8ee', opacity: .55 }, gg);
-    el('line', { x1: PX - ro, y1: MZ.yAforo, x2: PX + ro, y2: MZ.yAforo, stroke: '#14305c', 'stroke-width': 1.5 }, gg);
+    el('rect', { x: PX - ro - 3.5, y: yT - 3.4, width: 2 * ro + 7, height: 7.6, rx: 3.8, fill: '#e6eff4', stroke: '#3f5f75', 'stroke-width': 1.1 }, gg);
+    el('line', { x1: PX - ro, y1: yT - 1.2, x2: PX + ro - 5, y2: yT - 1.2, stroke: '#fff', 'stroke-width': 1.4, 'stroke-linecap': 'round' }, gg);
+    // aforo: un anillo grabado alrededor del cuello
+    el('path', { d: 'M' + (PX - ro) + ' ' + MZ.yAforo + ' Q' + PX + ' ' + (MZ.yAforo - 1.8) + ' ' + (PX + ro) + ' ' + MZ.yAforo, fill: 'none', stroke: '#14305c', 'stroke-width': .8, opacity: .4 }, gg);
+    el('path', { d: 'M' + (PX - ro) + ' ' + MZ.yAforo + ' Q' + PX + ' ' + (MZ.yAforo + 1.2) + ' ' + (PX + ro) + ' ' + MZ.yAforo, fill: 'none', stroke: '#14305c', 'stroke-width': 1.5 }, gg);
     var etq = etiquetada(), ys = yc + .53 * MZ.hb;
     txt(gg, PX, ys - (etq ? 10 : 0), MZ.V + ' mL', { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#14305c' });
     if (!etq && MZ.V > 50) { txt(gg, PX, ys + 19, '± ' + coma(MZ.tol, 2) + ' mL', { 'text-anchor': 'middle', 'font-size': 15, fill: '#14305c' }); txt(gg, PX, ys + 38, 'In 20 °C  A', { 'text-anchor': 'middle', 'font-size': 15, fill: '#14305c' }); }
@@ -468,26 +564,41 @@
       txt(gg, PX, ey + 39, hoy() + ' · ' + (st.nivel === 'guiada' ? st.enc : 'n.º ' + st.enc), { 'text-anchor': 'middle', 'font-size': w < 100 ? 10.5 : 12, fill: '#1a2f6b', transform: rot });
     }
   }
-  function tapon(g, cx, y, inv) {
+  function tapon(g, cx, y, inv) {   // tapón hueco de polietileno
     var ro = MZ.rout, ri = MZ.rin, t = el('g', { transform: 'translate(' + cx + ' ' + y + ')' + (inv ? ' scale(1 -1)' : '') }, g);
-    el('path', { d: 'M' + (-ri + 1) + ' 30 L' + (-ro + 2) + ' 0 L' + (ro - 2) + ' 0 L' + (ri - 1) + ' 30 Z', fill: '#dcdfe2', opacity: .9, stroke: '#8a97a2' }, t);
-    el('path', { d: 'M' + (-ro - 6) + ' 0 L' + (-ro - 6) + ' -14 Q' + (-ro - 6) + ' -22 ' + (-ro + 2) + ' -22 L' + (ro - 2) + ' -22 Q' + (ro + 6) + ' -22 ' + (ro + 6) + ' -14 L' + (ro + 6) + ' 0 Z', fill: '#f4f6f7', stroke: '#8a97a2' }, t);
-    el('rect', { x: -ro - 2, y: -19, width: 5, height: 16, rx: 2, fill: '#fff' }, t);
+    el('path', { d: 'M' + (-ri + 1) + ' 30 L' + (-ro + 2) + ' 0 L' + (ro - 2) + ' 0 L' + (ri - 1) + ' 30 Z', fill: 'url(#gPE)', opacity: .9, stroke: '#7f8d98', 'stroke-width': .9 }, t);
+    el('line', { x1: -ro + 5, y1: 3, x2: -ri + 3.5, y2: 27, stroke: '#fff', 'stroke-width': 1.6, opacity: .9, 'stroke-linecap': 'round' }, t);
+    el('line', { x1: -ri + 2, y1: 26, x2: ri - 2, y2: 26, stroke: '#9aa7b1', 'stroke-width': .8, opacity: .7 }, t);
+    var cab = 'M' + (-ro - 6) + ' 0 L' + (-ro - 6) + ' -15 Q' + (-ro - 6) + ' -22 ' + (-ro + 1) + ' -22 L' + (ro - 1) + ' -22 Q' + (ro + 6) + ' -22 ' + (ro + 6) + ' -15 L' + (ro + 6) + ' 0 Z';
+    el('path', { d: cab, fill: 'url(#gPE)', stroke: '#7f8d98', 'stroke-width': .9 }, t);
+    for (var i = -2; i <= 2; i++) { el('line', { x1: i * (ro + 3) / 2.6, y1: -18, x2: i * (ro + 3) / 2.6, y2: -2.5, stroke: '#8f9ca7', 'stroke-width': 1, opacity: .5 }, t); el('line', { x1: i * (ro + 3) / 2.6 + 1, y1: -18, x2: i * (ro + 3) / 2.6 + 1, y2: -2.5, stroke: '#fff', 'stroke-width': .8, opacity: .8 }, t); }
+    el('rect', { x: -ro - 5, y: -21, width: 2 * ro + 10, height: 3.4, rx: 1.7, fill: '#fff', opacity: .85 }, t);
+    el('rect', { x: -ro - 6, y: -2.6, width: 2 * ro + 12, height: 2.6, fill: '#7f8d98', opacity: .28 }, t);
   }
-  function embudo(g, cx, y, inv) {
+  function embudo(g, cx, y, inv) {   // embudo de vidrio de vástago corto
     var t = el('g', { transform: 'translate(' + cx + ' ' + y + ')' + (inv ? ' scale(1 -1)' : '') }, g), e = 'M-58 -58 L-7 0 L-6 68 L6 76 L7 0 L58 -58';
-    el('path', { d: e + ' Z', fill: '#eaf2f7', opacity: .6 }, t);
-    el('path', { d: e, fill: 'none', stroke: '#5f7d92', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, t);
-    el('path', { d: 'M-59 -58 Q0 -50 59 -58', fill: 'none', stroke: '#5f7d92', 'stroke-width': 1.5 }, t);
-    el('line', { x1: -44, y1: -48, x2: -12, y2: -10, stroke: '#fff', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: .9 }, t);
+    el('path', { d: e + ' Z', fill: '#eef4f8', opacity: .5 }, t);
+    el('path', { d: e + ' Z', fill: 'url(#gVidrio)', opacity: .5 }, t);
+    el('path', { d: 'M-53.5 -56 L-4.4 -.6 L-3.8 66 M53.5 -56 L4.4 -.6 L3.8 72', fill: 'none', stroke: '#7f9bae', 'stroke-width': .8, opacity: .7 }, t);
+    el('path', { d: 'M-47 -53 L-41 -53 L-9.5 -15 L-12 -12 Z', fill: '#fff', opacity: .9 }, t);
+    el('line', { x1: 40, y1: -50, x2: 13, y2: -17, stroke: '#fff', 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: .6 }, t);
+    el('line', { x1: -3.2, y1: 6, x2: -2.8, y2: 60, stroke: '#fff', 'stroke-width': 1.3, 'stroke-linecap': 'round', opacity: .95 }, t);
+    el('path', { d: e, fill: 'none', stroke: '#48667c', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, t);
+    el('rect', { x: -60.5, y: -61, width: 121, height: 4.6, rx: 2.3, fill: '#e6eff4', stroke: '#48667c', 'stroke-width': 1 }, t);
+    el('line', { x1: -54, y1: inv ? -57.6 : -59.6, x2: 30, y2: inv ? -57.6 : -59.6, stroke: '#fff', 'stroke-width': 1.2, 'stroke-linecap': 'round' }, t);
   }
   function hoy() { var d = new Date(); return d.getDate() + '-' + (d.getMonth() + 1) + '-' + String(d.getFullYear()).slice(2); }
   function etiquetada() { return st.nivel === 'guiada' && cu && cu.c.ok && (!bach() || cu.uc.ok) && lab.mat.inv >= 10; }
-  function gotero(g, x, y1, conGota) {
-    el('rect', { x: x - 9, y: y1 - 34, width: 18, height: 38, rx: 9, fill: 'url(#gGoma)', stroke: '#7c2323' }, g);
-    el('path', { d: 'M' + (x - 5.5) + ' ' + (y1 + 2) + ' L' + (x - 5.5) + ' ' + (y1 + 66) + ' L' + (x - 1.6) + ' ' + (y1 + 104) + ' L' + (x + 1.6) + ' ' + (y1 + 104) + ' L' + (x + 5.5) + ' ' + (y1 + 66) + ' L' + (x + 5.5) + ' ' + (y1 + 2) + ' Z', fill: '#eaf3f8', opacity: .85, stroke: '#5f7d92', 'stroke-width': 1.2 }, g);
-    el('rect', { x: x - 4, y: y1 + 28, width: 8, height: 38, fill: '#8cc8ef', opacity: .6 }, g);
-    if (conGota) el('path', { d: 'M' + x + ' ' + (y1 + 106) + ' q-3 5 0 7.6 q3 -2.6 0 -7.6 Z', fill: '#6db6ea', stroke: '#2f76b4', 'stroke-width': .7 }, g);
+  function gotero(g, x, y1, conGota) {   // pipeta Pasteur con tetina de goma
+    el('path', { d: 'M' + (x - 5.5) + ' ' + (y1 + 2) + ' L' + (x - 5.5) + ' ' + (y1 + 66) + ' L' + (x - 1.6) + ' ' + (y1 + 104) + ' L' + (x + 1.6) + ' ' + (y1 + 104) + ' L' + (x + 5.5) + ' ' + (y1 + 66) + ' L' + (x + 5.5) + ' ' + (y1 + 2) + ' Z', fill: '#eef4f8', opacity: .9, stroke: '#48667c', 'stroke-width': 1.1, 'stroke-linejoin': 'round' }, g);
+    el('path', { d: 'M' + (x - 4) + ' ' + (y1 + 30) + ' L' + (x - 4) + ' ' + (y1 + 66) + ' L' + (x - 1) + ' ' + (y1 + 98) + ' L' + (x + 1) + ' ' + (y1 + 98) + ' L' + (x + 4) + ' ' + (y1 + 66) + ' L' + (x + 4) + ' ' + (y1 + 30) + ' Z', fill: '#7cc0ee', opacity: .62 }, g);
+    el('line', { x1: x - 4, y1: y1 + 30, x2: x + 4, y2: y1 + 30, stroke: '#2f76b4', 'stroke-width': .8, opacity: .8 }, g);
+    el('line', { x1: x - 3, y1: y1 + 8, x2: x - 3, y2: y1 + 64, stroke: '#fff', 'stroke-width': 1.3, 'stroke-linecap': 'round', opacity: .95 }, g);
+    el('line', { x1: x + 3.6, y1: y1 + 10, x2: x + 3.6, y2: y1 + 60, stroke: '#48667c', 'stroke-width': .6, opacity: .5 }, g);
+    el('path', { d: 'M' + (x - 7.5) + ' ' + (y1 + 6) + ' L' + (x - 7.5) + ' ' + (y1 - 6) + ' Q' + (x - 10) + ' ' + (y1 - 14) + ' ' + (x - 9.5) + ' ' + (y1 - 24) + ' Q' + (x - 9) + ' ' + (y1 - 36) + ' ' + x + ' ' + (y1 - 36) + ' Q' + (x + 9) + ' ' + (y1 - 36) + ' ' + (x + 9.5) + ' ' + (y1 - 24) + ' Q' + (x + 10) + ' ' + (y1 - 14) + ' ' + (x + 7.5) + ' ' + (y1 - 6) + ' L' + (x + 7.5) + ' ' + (y1 + 6) + ' Z', fill: 'url(#gGoma)', stroke: '#6a1c1c', 'stroke-width': .9 }, g);
+    el('ellipse', { cx: x - 4, cy: y1 - 20, rx: 2, ry: 8, fill: '#ffd3cc', opacity: .7 }, g);
+    el('rect', { x: x - 8, y: y1 + 2.4, width: 16, height: 3.6, rx: 1.8, fill: '#6a1c1c', opacity: .55 }, g);
+    if (conGota) { el('path', { d: 'M' + x + ' ' + (y1 + 106) + ' q-3 5 0 7.6 q3 -2.6 0 -7.6 Z', fill: '#6db6ea', stroke: '#2f76b4', 'stroke-width': .7 }, g); el('circle', { cx: x - .8, cy: y1 + 110.4, r: .8, fill: '#fff' }, g); }
   }
   function gotaSvg(g, x, y) { el('path', { d: 'M' + x + ' ' + (y - 5) + ' q-3.2 5.2 0 8 q3.2 -2.8 0 -8 Z', fill: '#6db6ea', stroke: '#2f76b4', 'stroke-width': .7 }, g); }
 
@@ -503,10 +614,21 @@
     var o = h === 'aguaVaso' ? [VX + 10, VTOP - 16] : h === 'arrastrar' ? [VX - 30, VTOP - 44] : [PX + 4, yBocaMat() - 14];
     return { x: o[0], y: o[1], vierte: true };
   }
+  // Sombra arrojada en la pared: la luz viene de arriba a la izquierda, así que cae abajo a la derecha y difusa
+  function sombrasPared(g, k, a) {
+    var s = el('g', { filter: 'url(#fMuro)', opacity: .26, fill: '#16242f', transform: 'translate(30 12)' }, g), m = lab.mat;
+    el('rect', { x: FR - 66, y: APOYO - 150, width: 132, height: 150, rx: 12 }, s); el('rect', { x: FR - 46, y: APOYO - (lab.abierto ? 176 : 184), width: 92, height: 40 }, s);
+    el('rect', { x: BX0 + 4, y: BTOP, width: BW - 8, height: 112, rx: 10 }, s); el('rect', { x: BCX - 104, y: BTOP - 21, width: 208, height: 22 }, s);
+    if (!(a && a.tipo === 'invertir') && !lab.giro) { el('path', { d: MZ.forma(0) }, s); if (m.embudo) el('path', { d: 'M' + (PX - 58) + ' ' + (MZ.yTop - 72) + ' L' + PX + ' ' + (MZ.yTop - 10) + ' L' + (PX + 58) + ' ' + (MZ.yTop - 72) + ' Z', opacity: .6 }, s); }
+    if (k !== 'vaso' && !(a && a.tipo === 'verter')) el('rect', { x: VX - VR, y: VTOP, width: 2 * VR, height: VH, rx: 6, opacity: .75 }, s);
+    if (!lavEstado()) { el('rect', { x: LX - 59, y: APOYO - 222, width: 118, height: 222, rx: 22 }, s); el('rect', { x: LX - 29, y: APOYO - 260, width: 58, height: 40 }, s); }
+    if (!m.embudo && k !== 'embudo') el('path', { d: 'M' + (EMBX - 58) + ' ' + (EMBY - 58) + ' L' + EMBX + ' ' + EMBY + ' L' + (EMBX + 58) + ' ' + (EMBY - 58) + ' Z', opacity: .55 }, s);
+  }
   function dibujar() {
     vaciar(capa); vaciar(capaLupa); vaciar(capaMano); vaciar(dyn);
     var g = capa, gm = capaMano, a = lab.anim, now = performance.now(), D = drag && drag.mov ? drag : null, k = D ? D.tipo : null, m = lab.mat;
     var T = k === 'espatula' ? punta() : null, dentro = T && lab.abierto && enBoca(T);
+    sombrasPared(g, k, a);
     if (dentro) espMano(g, T);   // dentro del frasco: se ve a través del vidrio topacio
     frasco(g); balanza(g);
     if (lab.vid.en === 'plato') vidrio(g, BCX, BTOP - 21);
@@ -532,8 +654,8 @@
     } else if (k === 'vaso') vaso(g, 'translate(' + (D.x - D.x0).toFixed(1) + ' ' + Math.min(0, D.y - D.y0).toFixed(1) + ')');
     else vaso(g);
     if (lab.vid.en === 'vaso') vidrio(g, VX - 30, VTOP + 11, 28);
-    // embudo en reposo: colgado del escurridor
-    if (!m.embudo && k !== 'embudo') embudo(g, EMBX, EMBY, true);
+    // embudo en reposo: de pie en la repisa (la tabla se repinta por delante del cono)
+    if (!m.embudo && k !== 'embudo') { embudo(g, EMBX, EMBY); tablaRepisa(g); }
     // frasco lavador: en su sitio o en la mano
     var L = lavEstado();
     if (!L) { sombra(g, LX, 128, .28); lavador(g); }
@@ -575,7 +697,7 @@
     z('espatula', 195, APOYO - 5, 238, 20);
     if (v.en === 'mesa') z('vidrio', 380, APOYO - 20, 164, 28); else if (v.en === 'plato') z('vidrio', BCX - 84, BTOP - 64, 168, 50); else if (v.en === 'vaso') z('vidrio', VX - 106, VTOP - 40, 82, 62);
     if (m.tapon) z('tapon', PX - ro - 10, yT - 30, 2 * ro + 20, 34); else z('tapon', TAPX - ro - 10, APOYO - 56, 2 * ro + 20, 60);
-    if (m.embudo) z('embudo', PX - 60, yT - 76, 120, 70); else z('embudo', EMBX - 60, EMBY - 78, 120, 138);
+    if (m.embudo) z('embudo', PX - 60, yT - 76, 120, 70); else z('embudo', EMBX - 60, EMBY - 62, 120, 140);
     if (lab.pip) z('pip', PX - 14, yT - 156, 30, 146, 'pointer'); else z('pip', PIPX - 106, APOYO - 4, 144, 20);
   }
 

@@ -26,7 +26,7 @@ Enlace directo: `?nivel=guiada|libre&curso=eso|bach&encargo=A|B|C|1…30`.
   y suelta cristal a cristal si se mueve a un lado y a otro. El **vidrio de reloj** se lleva al plato y
   después al vaso. El **frasco lavador** echa agua al acercar su punta al vaso, al vidrio de reloj o a
   la boca del matraz. La **varilla** remueve al moverla. El **vaso** se vierte llevándolo a la boca del
-  matraz. El **embudo** espera en el escurridor y el **tapón** y el **cuentagotas**, en la mesa: el
+  matraz. El **embudo** espera en la repisa y el **tapón** y el **cuentagotas**, en la mesa: el
   cuentagotas se deja sobre la boca del matraz y suelta una gota cada vez que se toca. Con el tapón
   puesto, el matraz se voltea arrastrándolo hacia un lado.
 - Las teclas **ON** y **TARA** de la balanza se pulsan en el dibujo. Los botones solo aparecen al
