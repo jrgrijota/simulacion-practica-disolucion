@@ -23,9 +23,14 @@
 
   // ===== Utilidades =====
   function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
-  function txt(p, x, y, s, a) { var t = el('text', Object.assign({ x: x, y: y, 'font-family': FAM }, a || {}), p); t.textContent = s; return t; }
+  // Idiomas: T('texto en español', { var }) devuelve el texto en el idioma de la página (js/i18n.js).
+  function T(s, v) { return window.i18n ? i18n.t(s, v) : (v ? s.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : s); }
+  var EN = !!(window.i18n && i18n.lang === 'en');   // en inglés, punto decimal
+  function txt(p, x, y, s, a) { var t = el('text', Object.assign({ x: x, y: y, 'font-family': FAM }, a || {}), p); s = String(s); if (/[A-Za-zÁÉÍÓÚáéíóúñ]{2}/.test(s)) s = T(s); if (EN) s = s.replace(/(\d),(\d)/g, '$1.$2'); t.textContent = s; return t; }
+  // Si un texto traducido no cabe en su sitio, se estrecha hasta el ancho que tiene
+  function encaja(t, max) { try { if (t.getComputedTextLength() > max) { t.setAttribute('textLength', max); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } } catch (e) { } return t; }
   function vaciar(g) { while (g.firstChild) g.removeChild(g.firstChild); }
-  function coma(v, d) { return v.toFixed(d).replace('.', ',').replace('-', '−'); }
+  function coma(v, d) { var x = v.toFixed(d); return (EN ? x : x.replace('.', ',')).replace('-', '−'); }
   function num(s) {
     if (s == null) return NaN;
     s = String(s).trim().replace(/\s/g, '').replace('−', '-').replace(',', '.');
@@ -53,7 +58,7 @@
     semilla = 7 + (Date.now() % 100000);
   })();
   function datos() { return st.nivel === 'guiada' ? ENCARGOS.guiada[st.enc] : ENCARGOS.libre[st.enc]; }
-  function nombreEnc(id, nivel) { return (nivel || st.nivel) === 'guiada' ? 'Encargo ' + id : 'Encargo n.º ' + id; }
+  function nombreEnc(id, nivel) { return (nivel || st.nivel) === 'guiada' ? T('Encargo {id}', { id: id }) : T('Encargo n.º {id}', { id: id }); }
   function bach() { return st.curso === 'bach'; }
   function masaObjetivo() { var d = datos(); return bach() ? d.M * d.V / 1000 * REACTIVO.M : d.gL * d.V / 1000; }
   function concTexto() { var d = datos(); return bach() ? sig(d.M, 3) + ' mol/L' : coma(d.gL, 1) + ' g/L'; }
@@ -175,6 +180,7 @@
     el('ellipse', { cx: cx, cy: APOYO + 1.5, rx: w / 2 * .9, ry: 1.6, fill: '#18232c', opacity: op * 1.1, filter: 'url(#fS2)' }, p);
   }
   function placa(p, cx, s) {
+    s = T(s); if (EN) s = s.replace(/(\d),(\d)/g, '$1.$2');
     var w = s.length * 8.6 + 28, y = CANTO + 26;
     el('rect', { x: cx - w / 2, y: y, width: w, height: 28, rx: 3, fill: '#f7f9fa', stroke: '#9ba8b3' }, p);
     el('rect', { x: cx - w / 2 + 1, y: y + 1, width: w - 2, height: 5, rx: 2, fill: '#fff' }, p);
@@ -205,7 +211,7 @@
     escurridor(g);
     var ex = 34, ey = H - 34; el('path', { d: 'M' + ex + ' ' + (ey - 6) + ' L' + ex + ' ' + ey + ' L' + (ex + 80) + ' ' + ey + ' L' + (ex + 80) + ' ' + (ey - 6), fill: 'none', stroke: '#5b6873', 'stroke-width': 1.5 }, g);
     txt(g, ex + 40, ey + 20, '4 cm', { 'text-anchor': 'middle', 'font-size': 15, fill: '#4a5863' });
-    placa(g, FR, 'Reactivo'); placa(g, BCX, 'Balanza · división 0,01 g'); placa(g, PX, 'Matraz ' + MZ.V + ' mL'); placa(g, VX, 'Vaso'); placa(g, LX - 8, 'Agua');
+    placa(g, FR, 'Reactivo'); placa(g, BCX, 'Balanza · división 0,01 g'); placa(g, PX, T('Matraz {V} mL', { V: MZ.V })); placa(g, VX, 'Vaso'); placa(g, LX - 8, 'Agua');
   }
 
   // Repisa de embudos de pared: una tabla de haya con taladros; el embudo descansa de pie en uno, con el vástago colgando
@@ -229,7 +235,7 @@
   // ===== Cartel del encargo =====
   function dibujarCartel() {
     vaciar(capaCartel);
-    var em = $('#enc-movil'), dd = datos(); em.innerHTML = '<b>' + nombreEnc(st.enc) + '</b> · ' + dd.V + ' mL de <b>' + concTexto() + '</b>';
+    var em = $('#enc-movil'), dd = datos(); em.innerHTML = T('<b>{enc}</b> · {V} mL de <b>{c}</b>', { enc: nombreEnc(st.enc), V: dd.V, c: concTexto() });
     if (movil.matches) return;   // en el móvil el encargo va en una franja encima del banco
     var x = 30, y = 58, w = 200, h = 268, d = datos();
     var g = el('g', { filter: 'url(#fHoja)', transform: 'rotate(-.6 ' + (x + w / 2) + ' ' + (y + h / 2) + ')' }, capaCartel);
@@ -237,20 +243,20 @@
     el('rect', { x: x + .5, y: y + .5, width: w - 1, height: h - 1, rx: 2, fill: 'none', stroke: '#dfe3de' }, g);
     [[x + 26, -7], [x + w - 26, 6]].forEach(function (q) { el('rect', { x: q[0] - 19, y: y - 7, width: 38, height: 15, fill: '#efe9cf', opacity: .8, stroke: '#ddd5b4', 'stroke-width': .6, transform: 'rotate(' + q[1] + ' ' + q[0] + ' ' + y + ')' }, g); });
     txt(g, x + 16, y + 34, 'ENCARGO', { 'font-size': 15, 'font-weight': 700, 'letter-spacing': 1.6, fill: '#14202b' });
-    txt(g, x + w - 16, y + 34, st.nivel === 'guiada' ? st.enc : 'n.º ' + st.enc, { 'font-size': 15, 'text-anchor': 'end', 'font-weight': 600, fill: '#3a4855' });
+    txt(g, x + w - 16, y + 34, st.nivel === 'guiada' ? st.enc : T('n.º {n}', { n: st.enc }), { 'font-size': 15, 'text-anchor': 'end', 'font-weight': 600, fill: '#3a4855' });
     el('line', { x1: x + 16, y1: y + 44, x2: x + w - 16, y2: y + 44, stroke: '#14202b', 'stroke-width': 1.6 }, g);
-    txt(g, x + 16, y + 66, 'Disolución de', { 'font-size': 15, fill: '#3a4855' });
-    txt(g, x + 16, y + 86, 'sulfato de cobre(II)', { 'font-size': 16, 'font-weight': 700, fill: '#14202b' });
+    encaja(txt(g, x + 16, y + 66, 'Disolución de', { 'font-size': 15, fill: '#3a4855' }), w - 32);
+    encaja(txt(g, x + 16, y + 86, 'sulfato de cobre(II)', { 'font-size': 16, 'font-weight': 700, fill: '#14202b' }), w - 32);
     [['Volumen', d.V + ' mL'], ['Conc.', concTexto()]].forEach(function (f, i) {
       var yy = y + 116 + i * 25; el('rect', { x: x + 10, y: yy - 17, width: w - 20, height: 24, fill: i % 2 ? '#fff' : '#f1f4f5' }, g);
       txt(g, x + 16, yy, f[0], { 'font-size': 15, fill: '#1e2b36' }); txt(g, x + w - 16, yy, f[1], { 'font-size': 15, 'text-anchor': 'end', 'font-weight': 700, fill: '#1e2b36' });
     });
     el('line', { x1: x + 16, y1: y + 158, x2: x + w - 16, y2: y + 158, stroke: '#14202b', 'stroke-width': .8 }, g);
-    txt(g, x + 16, y + 180, 'Reactivo del frasco', { 'font-size': 15, fill: '#3a4855' });
+    encaja(txt(g, x + 16, y + 180, 'Reactivo del frasco', { 'font-size': 15, fill: '#3a4855' }), w - 32);
     txt(g, x + 16, y + 201, REACTIVO.formula, { 'font-size': 15, 'font-weight': 700, fill: '#14202b' });
-    txt(g, x + 16, y + 221, bach() ? 'M = 249,69 g/mol' : 'g/L de cristales azules', { 'font-size': 15, fill: '#1e2b36' });
+    encaja(txt(g, x + 16, y + 221, bach() ? 'M = ' + coma(249.69, 2) + ' g/mol' : 'g/L de cristales azules', { 'font-size': 15, fill: '#1e2b36' }), w - 32);
     el('rect', { x: x + 10, y: y + 232, width: w - 20, height: 27, rx: 3, fill: '#fff6dc', stroke: '#e3c873' }, g);
-    txt(g, x + w / 2, y + 251, 'Gafas y guantes', { 'font-size': 15, 'font-weight': 650, 'text-anchor': 'middle', fill: '#4a3a05' });
+    encaja(txt(g, x + w / 2, y + 251, 'Gafas y guantes', { 'font-size': 15, 'font-weight': 650, 'text-anchor': 'middle', fill: '#4a3a05' }), w - 32);
   }
 
   // ===== Piezas =====
@@ -365,16 +371,16 @@
     if (lab.bal.on) {
       txt(g, x0 + 200, top + 80, 'g', { 'text-anchor': 'start', 'font-size': 17, 'font-weight': 700, fill: '#161d18' });
       el('circle', { cx: x0 + 31, cy: top + 51, r: 3.8, fill: '#161d18', opacity: .9 }, g);
-      if (lab.bal.tara) txt(g, x0 + 24, top + 81, 'TARA', { 'font-size': 11, 'font-weight': 700, fill: '#161d18', 'letter-spacing': -.3 });
+      if (lab.bal.tara) txt(g, x0 + 24, top + 81, T('TARA'), { 'font-size': 11, 'font-weight': 700, fill: '#161d18', 'letter-spacing': -.3 });
     }
     [['ON', x0 + 220, 'on'], ['TARA', x0 + 274, 'tara']].forEach(function (t) {
-      var k = el('g', { role: 'button', tabindex: 0, 'aria-label': t[0] === 'ON' ? 'Encender o apagar la balanza' : 'Tarar la balanza', 'data-tecla': t[2], style: 'cursor:pointer' }, g);
+      var k = el('g', { role: 'button', tabindex: 0, 'aria-label': t[0] === 'ON' ? T('Encender o apagar la balanza') : T('Tarar la balanza'), 'data-tecla': t[2], style: 'cursor:pointer' }, g);
       el('rect', { x: t[1], y: top + 45, width: 48, height: 38, rx: 6, fill: '#0c1115' }, k);
       el('rect', { x: t[1], y: top + 43, width: 48, height: 38, rx: 6, fill: 'url(#gTecla)', stroke: '#005a80', 'stroke-width': 2 }, k);
       el('rect', { x: t[1] + 3, y: top + 45, width: 42, height: 5, rx: 2.5, fill: '#fff', opacity: .9 }, k);
-      txt(k, t[1] + 24, top + 67.5, t[0], { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#14202b' });
+      txt(k, t[1] + 24, top + 67.5, T(t[0]), { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#14202b' });
     });
-    txt(g, x0 + 18, top + 17, 'Máx 200 g', { 'font-size': 15, fill: '#3a4855' }); txt(g, x0 + 104, top + 17, 'd = 0,01 g', { 'font-size': 15, fill: '#3a4855' });
+    encaja(txt(g, x0 + 18, top + 17, 'Máx 200 g', { 'font-size': 15, fill: '#3a4855' }), 80); txt(g, x0 + 104, top + 17, 'd = 0,01 g', { 'font-size': 15, fill: '#3a4855' });
     el('circle', { cx: x0 + w - 24, cy: top + 12, r: 6.5, fill: '#dcebdf', stroke: '#7f8c97' }, g); el('circle', { cx: x0 + w - 23, cy: top + 11.4, r: 2.1, fill: '#fff', stroke: '#93a79a', 'stroke-width': .5 }, g);
     el('rect', { x: cx - 98, y: top + 1, width: 196, height: 7, rx: 3, fill: '#1d2a35', opacity: .13, filter: 'url(#fS2)' }, g);
     el('rect', { x: cx - 24, y: top - 11, width: 48, height: 11, fill: 'url(#gTapaN)' }, g);
@@ -561,7 +567,7 @@
       var ey = APOYO - Math.min(64, .42 * MZ.hb), w = Math.min(114, 2 * RB - 12), rot = 'rotate(-1.5 ' + PX + ' ' + (ey + 25) + ')';
       el('rect', { x: PX - w / 2, y: ey, width: w, height: 50, rx: 2, fill: '#fdfdfb', stroke: '#b8c2ca', transform: rot }, gg);
       txt(gg, PX, ey + 20, 'CuSO₄ ' + cu.c.v + (bach() ? ' mol/L' : ' g/L'), { 'text-anchor': 'middle', 'font-size': w < 100 ? 10.5 : 12, 'font-weight': 650, fill: '#1a2f6b', transform: rot });
-      txt(gg, PX, ey + 39, hoy() + ' · ' + (st.nivel === 'guiada' ? st.enc : 'n.º ' + st.enc), { 'text-anchor': 'middle', 'font-size': w < 100 ? 10.5 : 12, fill: '#1a2f6b', transform: rot });
+      txt(gg, PX, ey + 39, hoy() + ' · ' + (st.nivel === 'guiada' ? st.enc : T('n.º {n}', { n: st.enc })), { 'text-anchor': 'middle', 'font-size': w < 100 ? 10.5 : 12, fill: '#1a2f6b', transform: rot });
     }
   }
   function tapon(g, cx, y, inv) {   // tapón hueco de polietileno
@@ -714,7 +720,7 @@
     el('line', { x1: ex + 6, y1: MZ.yTop + 14, x2: ex + 6, y2: MZ.yc, stroke: '#8a99a6', 'stroke-width': 1.2, 'stroke-dasharray': '2 5' }, g);
     el('line', { x1: PX + ro + 3, y1: yo, x2: ex - 17, y2: yo, stroke: '#14202b', 'stroke-width': 1.4, 'stroke-dasharray': '6 4' }, g);
     el('path', { d: 'M' + (PX + ro + 2) + ' ' + yo + ' l9 -4.5 l0 9 z', fill: '#14202b' }, g);
-    var asa = el('g', { id: 'ojo', role: 'slider', tabindex: 0, 'aria-label': 'Altura del ojo', 'aria-valuetext': ojoOk() ? 'A la altura del aforo' : (yo < yA ? 'Por encima del aforo' : 'Por debajo del aforo'), style: 'cursor:ns-resize' }, g);
+    var asa = el('g', { id: 'ojo', role: 'slider', tabindex: 0, 'aria-label': T('Altura del ojo'), 'aria-valuetext': T(ojoOk() ? 'A la altura del aforo' : (yo < yA ? 'Por encima del aforo' : 'Por debajo del aforo')), style: 'cursor:ns-resize' }, g);
     el('rect', { x: ex - 24, y: yo - 26, width: 60, height: 52, fill: 'transparent' }, asa);
     el('rect', { x: ex - 17, y: yo - 18, width: 46, height: 36, rx: 18, fill: '#fff', stroke: '#005a80', 'stroke-width': 2 }, asa);
     el('path', { d: 'M' + (ex - 9) + ' ' + yo + ' Q' + (ex + 6) + ' ' + (yo - 12) + ' ' + (ex + 21) + ' ' + yo + ' Q' + (ex + 6) + ' ' + (yo + 12) + ' ' + (ex - 9) + ' ' + yo + ' Z', fill: '#fff', stroke: '#14202b', 'stroke-width': 1.7 }, asa);
@@ -762,21 +768,21 @@
   var chip = $('#chip');
   function actualizarChip() {
     var s = null, mal = false;
-    if (lab.mat.tapon && lab.mat.inv > 0 && lab.mat.inv < 10) s = 'Invertido ' + lab.mat.inv + ' de 10';
+    if (lab.mat.tapon && lab.mat.inv > 0 && lab.mat.inv < 10) s = T('Invertido {n} de 10', { n: lab.mat.inv });
     else if (lab.mat.inv >= 10) s = 'Disolución homogénea';
     else if (enCuello() && !lab.mat.tapon) {
       if (exceso() > GOTA * .6) { s = 'Te has pasado del aforo'; mal = true; }
       else if (ojoOk()) s = 'Ves el aforo como una sola línea';
       else { s = 'Ves el aforo como un óvalo: mueve el ojo'; mal = true; }
     } else if (lab.vid.en === 'plato' && lab.bal.on) s = 'Balanza estable';
-    chip.hidden = !s; if (s) { chip.textContent = (mal ? '! ' : '✓ ') + s; chip.classList.toggle('mal', mal); }
+    chip.hidden = !s; if (s) { chip.textContent = (mal ? '! ' : '✓ ') + T(s); chip.classList.toggle('mal', mal); }
   }
 
   // ===== Técnico y avisos =====
   var vivo = $('#vivo');
   function anunciar(s) { vivo.textContent = ''; setTimeout(function () { vivo.textContent = s; }, 30); }
-  function tecnico(tipo, s) { if (!cu) return; cu.tecnico = { tipo: tipo, s: s }; }
-  function aviso(tipo, s) { if (st.nivel === 'guiada') { tecnico(tipo, s); pintarCuaderno(); } else { cu.tecnico = { tipo: tipo, s: s }; pintarCuaderno(); } anunciar(s); }
+  function tecnico(tipo, s, v) { if (!cu) return; cu.tecnico = { tipo: tipo, s: T(s, v) }; }
+  function aviso(tipo, s, v) { s = T(s, v); if (st.nivel === 'guiada') { cu.tecnico = { tipo: tipo, s: s }; pintarCuaderno(); } else { cu.tecnico = { tipo: tipo, s: s }; pintarCuaderno(); } anunciar(s); }
 
   // ===== Acciones del banco =====
   function ponerEpi() { lab.epi = !lab.epi; if (lab.epi) aviso('bien', 'Gafas y guantes puestos. El sulfato de cobre(II) es nocivo e irrita los ojos.'); todo(); }
@@ -852,7 +858,7 @@
       if (st.nivel === 'guiada' && m.embudo) {
         if (sol > 0.01) aviso('mal', 'Quedan cristales sin disolver en el vaso. Añade un poco de agua, remueve y vuelve a verter.');
         else if (lab.enjuagues === 0) aviso('info', 'En el vaso quedan gotas azules: ahí hay soluto. Enjuaga con un poco de agua y viértelo también (tres veces).');
-        else if (lab.enjuagues < 3) aviso('info', 'Enjuague ' + lab.enjuagues + ' de 3. Cada enjuague arrastra la mayor parte de lo que quedaba.');
+        else if (lab.enjuagues < 3) aviso('info', 'Enjuague {n} de 3. Cada enjuague arrastra la mayor parte de lo que quedaba.', { n: lab.enjuagues });
         else if (lab.enjuagues === 3) aviso('bien', 'Tres enjuagues: en el vaso ya no queda soluto que se note. Ahora añade agua al matraz hasta cerca del aforo.');
       }
       comprobarPasado();
@@ -863,7 +869,8 @@
     var m = lab.mat;
     if (!m.pasado && exceso() > GOTA * 1.5) {
       m.pasado = true;
-      aviso('mal', 'Te has pasado del aforo: ' + (exceso() >= 1 ? coma(exceso(), 1) + ' mL' : gotasExceso() + ' gotas') + ' de más (' + coma(exceso() / MZ.V * 100, 2) + ' %). No se puede quitar agua, porque saldría también soluto.' + (st.nivel === 'guiada' ? ' En el laboratorio hay que repetir: pulsa ↺.' : ''));
+      aviso('mal', (exceso() >= 1 ? 'Te has pasado del aforo: {q} mL de más ({p} %). No se puede quitar agua, porque saldría también soluto.' : 'Te has pasado del aforo: {q} gotas de más ({p} %). No se puede quitar agua, porque saldría también soluto.'), { q: exceso() >= 1 ? coma(exceso(), 1) : gotasExceso(), p: coma(exceso() / MZ.V * 100, 2) });
+      if (st.nivel === 'guiada') { cu.tecnico.s += ' ' + T('En el laboratorio hay que repetir: pulsa ↺.'); pintarCuaderno(); }
     }
   }
   function accionEmbudo() { var m = lab.mat; if (m.tapon) { aviso('mal', 'Quita antes el tapón.'); return; } m.embudo = !m.embudo; if (m.embudo) lab.pip = false; todo(); }
@@ -873,7 +880,7 @@
     if (m.embudo) { aviso('mal', 'Quita el embudo antes de tapar.'); return; }
     if (st.nivel === 'guiada') {
       if (m.vol < 1) { aviso('mal', 'El matraz está vacío.'); return; }
-      if (exceso() < -GOTA * 1.5) { aviso('mal', 'Todavía no: el fondo del menisco no toca el aforo. ' + (enCuello() ? 'Faltan unas ' + (-gotasExceso()) + ' gotas.' : 'Añade agua hasta el cuello y después gota a gota.')); return; }
+      if (exceso() < -GOTA * 1.5) { aviso('mal', enCuello() ? 'Todavía no: el fondo del menisco no toca el aforo. Faltan unas {n} gotas.' : 'Todavía no: el fondo del menisco no toca el aforo. Añade agua hasta el cuello y después gota a gota.', { n: -gotasExceso() }); return; }
       if (m.pasado) { aviso('mal', 'Te has pasado del aforo y la disolución está más diluida de lo pedido. Hay que repetir: pulsa ↺.'); return; }
       m.enrasado = true; aviso('bien', 'Enrasado: el fondo del menisco toca el aforo. Tapa puesta. Ahora invierte el matraz diez veces.');
     }
@@ -916,9 +923,9 @@
     barra.innerHTML = '';
     GRUPOS.forEach(function (G) {
       var d = document.createElement('div'); d.className = 'mandos'; d.id = 'g-' + G.id; G.nodo = d;
-      if (G.rot) { var s = document.createElement('span'); s.textContent = G.rot; s.style.cssText = 'align-self:center;font-weight:650;color:#14202b'; d.appendChild(s); }
+      if (G.rot) { var s = document.createElement('span'); s.textContent = T(G.rot); s.style.cssText = 'align-self:center;font-weight:650;color:#14202b'; d.appendChild(s); }
       G.bot.forEach(function (b) {
-        var n = document.createElement('button'); n.className = 'bot'; n.id = 'b-' + b[0]; n.textContent = b[1]; d.appendChild(n); B[b[0]] = n;
+        var n = document.createElement('button'); n.className = 'bot'; n.id = 'b-' + b[0]; n.textContent = T(b[1]); d.appendChild(n); B[b[0]] = n;
         if (b[2]) {
           var ini = function (ev) { if (ev.type === 'keydown' && ev.key !== ' ' && ev.key !== 'Enter') return; if (ev.repeat) { ev.preventDefault(); return; } ev.preventDefault(); if (n.disabled) return; empezarHold(b[0]); n.classList.add('pulsado'); };
           var fin = function () { if (lab.hold === b[0]) terminarHold(); n.classList.remove('pulsado'); };
@@ -935,8 +942,8 @@
   }
   function pintarMandos() {
     var v = lab.vid, pasado = lab.vaso.ms > 0 || lab.vertidos > 0;
-    B.frasco.textContent = lab.abierto ? 'Cerrar frasco' : 'Abrir frasco';
-    B.vidrio.textContent = v.en === 'mesa' ? 'Vidrio a la balanza' : (v.en === 'plato' && v.ms > 0.004 && !pasado ? 'Volcar en el vaso' : 'Retirar el vidrio');
+    B.frasco.textContent = T(lab.abierto ? 'Cerrar frasco' : 'Abrir frasco');
+    B.vidrio.textContent = T(v.en === 'mesa' ? 'Vidrio a la balanza' : (v.en === 'plato' && v.ms > 0.004 && !pasado ? 'Volcar en el vaso' : 'Retirar el vidrio'));
     B.frasco.classList.toggle('lleno', false);
     B.arrastrar.hidden = !(v.en === 'vaso' && v.ms > 0.004);
     ['cuch', 'pizca', 'cristal', 'quitar'].forEach(function (k) { B[k].disabled = v.en !== 'plato' || pasado || (k !== 'quitar' && !lab.abierto); });
@@ -945,8 +952,8 @@
     B.invertir.disabled = !lab.mat.tapon;
     B.verter.disabled = lab.vaso.vw < 0.5;
     B.remover.disabled = lab.vaso.vw < 0.5;
-    var epi = $('#b-epi'); epi.setAttribute('aria-pressed', lab.epi); epi.setAttribute('aria-label', lab.epi ? 'Gafas y guantes puestos. Quitar' : 'Ponerme gafas y guantes');
-    epi.innerHTML = '<svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 5 Q2 2 5 2 L21 2 Q24 2 24 5 L23 10 Q22.5 13 19.5 13 L16.5 13 Q14.5 13 14 10.5 Q13 9 12 10.5 Q11.5 13 9.5 13 L6.5 13 Q3.5 13 3 10 Z" fill="' + (lab.epi ? '#dcefe4' : '#e4f1f7') + '" stroke="currentColor" stroke-width="1.6"/></svg>' + (lab.epi ? '✓ Gafas y guantes' : 'Gafas y guantes');
+    var epi = $('#b-epi'); epi.setAttribute('aria-pressed', lab.epi); epi.setAttribute('aria-label', T(lab.epi ? 'Gafas y guantes puestos. Quitar' : 'Ponerme gafas y guantes'));
+    epi.innerHTML = '<svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 5 Q2 2 5 2 L21 2 Q24 2 24 5 L23 10 Q22.5 13 19.5 13 L16.5 13 Q14.5 13 14 10.5 Q13 9 12 10.5 Q11.5 13 9.5 13 L6.5 13 Q3.5 13 3 10 Z" fill="' + (lab.epi ? '#dcefe4' : '#e4f1f7') + '" stroke="currentColor" stroke-width="1.6"/></svg>' + T(lab.epi ? '✓ Gafas y guantes' : 'Gafas y guantes');
     colocarMandos();
   }
   function colocarMandos() {
@@ -974,7 +981,7 @@
     if (k === 'aguaMatraz') comprobarPasado();
     if (k === 'aguaVaso' || k === 'arrastrar') {
       var total = lab.vaso.vw + lab.mat.vol;
-      if (total > MZ.V * .85) aviso('mal', 'Te has pasado de agua en el vaso: con lo que hay ya no caben los enjuagues sin pasar del aforo.' + (lab.vaso.ms > 0 || lab.vertidos > 0 ? ' No se puede tirar, porque se iría soluto con ella.' : '') + ' Hay que empezar de nuevo: pulsa ↺.');
+      if (total > MZ.V * .85) aviso('mal', lab.vaso.ms > 0 || lab.vertidos > 0 ? 'Te has pasado de agua en el vaso: con lo que hay ya no caben los enjuagues sin pasar del aforo. No se puede tirar, porque se iría soluto con ella. Hay que empezar de nuevo: pulsa ↺.' : 'Te has pasado de agua en el vaso: con lo que hay ya no caben los enjuagues sin pasar del aforo. Hay que empezar de nuevo: pulsa ↺.');
       else if (st.nivel === 'guiada' && lab.vertidos === 0 && lab.vaso.vw > MZ.V * .6) aviso('mal', 'Mucha agua para disolver: con los enjuagues te pasarás del aforo. Lo normal es menos de la mitad del volumen del matraz. Si quieres hacerlo bien, empieza de nuevo con ↺.');
     }
     todo();
@@ -1156,7 +1163,7 @@
     ['Tapar e invertir diez veces', 'Pon el tapón y voltea el matraz arrastrándolo hacia un lado. ¿Por qué? Recién enrasada, abajo está más concentrada que arriba.'],
     ['Calcular la concentración y etiquetar', 'Usa la masa que has pesado de verdad, no la que querías pesar.']
   ];
-  function pasosCurso() { var p = PASOS.map(function (q) { return q.slice(); }); if (bach()) { p[0][1] = 'm = c · V · M. La masa molar es la del frasco: la sal lleva agua de hidratación.'; p[7][0] = 'Calcular c con su incertidumbre y etiquetar'; } return p; }
+  function pasosCurso() { var p = PASOS.map(function (q) { return q.slice(); }); if (bach()) { p[0][1] = 'm = c · V · M. La masa molar es la del frasco: la sal lleva agua de hidratación.'; p[7][0] = 'Calcular c con su incertidumbre y etiquetar'; } return p.map(function (q) { return [T(q[0]), T(q[1])]; }); }
   function pasoActual() {
     if (!cu.mcalc.ok) return 0;
     if (!cu.mpes.ok) return lab.epi && lab.vid.en === 'plato' && lab.bal.on && lab.bal.tara > 1 ? 2 : 1;
@@ -1179,40 +1186,40 @@
     if (isNaN(v)) { c.rara = true; tecnico('mal', 'Escribe solo el número, con coma decimal. La unidad ya está al lado.'); return; }
     if (id === 'mcalc') {
       if (bach() && Math.abs(v - d.M * d.V / 1000 * 159.61) < 0.02) { c.rara = true; tecnico('mal', 'Has usado 159,61 g/mol, la masa molar del CuSO₄ sin agua. El frasco contiene la sal pentahidratada: 249,69 g/mol.'); return; }
-      if (Math.abs(v - obj * 1000) < obj * 30) { c.rara = true; tecnico('mal', 'Revisa las unidades: ' + d.V + ' mL son ' + sig(d.V / 1000, 3) + ' L.'); return; }
+      if (Math.abs(v - obj * 1000) < obj * 30) { c.rara = true; tecnico('mal', 'Revisa las unidades: {V} mL son {L} L.', { V: d.V, L: sig(d.V / 1000, 3) }); return; }
       if (Math.abs(v - obj) > 0.011) { c.rara = true; tecnico('mal', bach() ? 'No coincide. m = c · V · M, con V en litros y M = 249,69 g/mol.' : 'No coincide. m = c · V, con el volumen en litros.'); return; }
       if (decimales(c.v) !== 2) { c.rara = true; tecnico('mal', 'El valor es correcto. Escríbelo con dos decimales, que es lo que aprecia la balanza.'); return; }
-      c.ok = true; tecnico('bien', 'Correcto: necesitas ' + coma(obj, 2) + ' g. Ponte las gafas y los guantes, enciende la balanza y tara el vidrio de reloj.');
+      c.ok = true; tecnico('bien', 'Correcto: necesitas {m} g. Ponte las gafas y los guantes, enciende la balanza y tara el vidrio de reloj.', { m: coma(obj, 2) });
     } else if (id === 'mpes') {
       var ref = lab.pesada != null ? lab.pesada : lectura();
       if (lab.pesada == null && (lab.vid.en !== 'plato' || !lab.bal.on)) { c.rara = true; tecnico('mal', 'Todavía no has pesado nada: pon el vidrio de reloj en la balanza encendida.'); return; }
       if (Math.abs(v - ref) > 0.005) { c.rara = true; tecnico('mal', Math.abs(v - obj) < 0.005 ? 'Esa es la masa que querías. Anota la que marca la balanza de verdad.' : 'No es lo que marca la balanza. Cópialo tal cual, con sus dos decimales.'); return; }
       if (decimales(c.v) !== 2) { c.rara = true; tecnico('mal', 'Copia la lectura con sus dos decimales, aunque el último sea un cero: también es una cifra medida.'); return; }
       if (ref > obj + 20) { c.rara = true; tecnico('mal', 'Esa lectura incluye el vidrio de reloj. ¿Has pulsado TARA con el vidrio vacío encima?'); return; }
-      if (Math.abs(ref - obj) > obj * .02 + 0.005) { c.rara = true; tecnico('mal', (ref < obj ? 'Te falta soluto' : 'Te sobra soluto') + ': vale cualquier masa entre ' + coma(obj * .98, 2) + ' y ' + coma(obj * 1.02, 2) + ' g.'); return; }
+      if (Math.abs(ref - obj) > obj * .02 + 0.005) { c.rara = true; tecnico('mal', ref < obj ? 'Te falta soluto: vale cualquier masa entre {a} y {b} g.' : 'Te sobra soluto: vale cualquier masa entre {a} y {b} g.', { a: coma(obj * .98, 2), b: coma(obj * 1.02, 2) }); return; }
       c.ok = true; if (lab.pesada == null) { lab.pesadaFijada = ref; }
-      tecnico('bien', 'Anotado: ' + coma(ref, 2) + ' ± 0,01 g. No hace falta clavar ' + coma(obj, 2) + ': lo importante es saber cuánto has pesado.' + (lab.pesada == null ? ' Vuelca los cristales en el vaso.' : ''));
+      tecnico('bien', lab.pesada == null ? 'Anotado: {m} ± 0,01 g. No hace falta clavar {o}: lo importante es saber cuánto has pesado. Vuelca los cristales en el vaso.' : 'Anotado: {m} ± 0,01 g. No hace falta clavar {o}: lo importante es saber cuánto has pesado.', { m: coma(ref, 2), o: coma(obj, 2) });
     } else if (id === 'V') {
       if (Math.abs(v - d.V) > 0.001) { c.rara = true; tecnico('mal', Math.abs(v - d.V / 1000) < 1e-6 ? 'Aquí en mL: la tabla lo pide en esa unidad.' : 'El matraz aforado mide un solo volumen: el que lleva grabado.'); return; }
-      c.ok = true; tecnico('bien', 'El matraz contiene ' + coma(d.V, 2) + ' ± ' + coma(MZ.tol, 2) + ' mL a 20 °C cuando el menisco toca el aforo.');
+      c.ok = true; tecnico('bien', 'El matraz contiene {V} ± {t} mL a 20 °C cuando el menisco toca el aforo.', { V: coma(d.V, 2), t: coma(MZ.tol, 2) });
     } else if (id === 'n') {
       var n = mPesada() / REACTIVO.M;
       if (Math.abs(v - n) > n * .004) { c.rara = true; tecnico('mal', 'n = m / M, con la masa que has pesado y M = 249,69 g/mol.'); return; }
       if (cifras(c.v) < 3 || cifras(c.v) > 4) { c.rara = true; tecnico('mal', 'El valor es correcto. La masa tiene tres cifras significativas: da n con tres o cuatro.'); return; }
-      c.ok = true; tecnico('bien', 'Correcto: n = ' + c.v + ' mol.');
+      c.ok = true; tecnico('bien', 'Correcto: n = {n} mol.', { n: c.v });
     } else if (id === 'c') {
       if (!cu.mpes.ok) { c.rara = true; tecnico('mal', 'Primero anota la masa que has pesado.'); return; }
       var ce = cEsperada(), cObj = bach() ? d.M : d.gL;
-      if (!bach() && Math.abs(v - ce / 1000) < ce / 1000 * .01) { c.rara = true; tecnico('mal', 'Eso son g/mL. Pasa el volumen a litros: ' + d.V + ' mL = ' + sig(d.V / 1000, 3) + ' L.'); return; }
+      if (!bach() && Math.abs(v - ce / 1000) < ce / 1000 * .01) { c.rara = true; tecnico('mal', 'Eso son g/mL. Pasa el volumen a litros: {V} mL = {L} L.', { V: d.V, L: sig(d.V / 1000, 3) }); return; }
       if (Math.abs(v - ce) > ce * .004) { c.rara = true; tecnico('mal', Math.abs(v - cObj) < cObj * .0005 ? 'Esa es la concentración del encargo. Calcula la tuya con la masa que has pesado de verdad.' : (bach() ? 'No coincide. c = n / V, con V en litros.' : 'No coincide. c = m / V, con la masa pesada y V en litros.')); return; }
-      if (cifras(c.v) < 3 || cifras(c.v) > 4) { c.rara = true; tecnico('mal', 'El valor es correcto. Tus datos tienen tres cifras significativas: da el resultado con tres' + (bach() ? ' o cuatro.' : '.')); return; }
-      c.ok = true; tecnico('bien', 'Correcto: c = ' + c.v + (bach() ? ' mol/L. Falta su incertidumbre.' : ' g/L. Esa es la concentración de tu disolución, y va en la etiqueta.'));
+      if (cifras(c.v) < 3 || cifras(c.v) > 4) { c.rara = true; tecnico('mal', bach() ? 'El valor es correcto. Tus datos tienen tres cifras significativas: da el resultado con tres o cuatro.' : 'El valor es correcto. Tus datos tienen tres cifras significativas: da el resultado con tres.'); return; }
+      c.ok = true; tecnico('bien', bach() ? 'Correcto: c = {c} mol/L. Falta su incertidumbre.' : 'Correcto: c = {c} g/L. Esa es la concentración de tu disolución, y va en la etiqueta.', { c: c.v });
     } else if (id === 'uc') {
       if (!cu.c.ok) { c.rara = true; tecnico('mal', 'Calcula primero la concentración.'); return; }
       var u = num(cu.c.v) * uRel();
-      if (Math.abs(v - u) > u * .4) { c.rara = true; tecnico('mal', 'u(c) = c · √((u(m) / m)² + (u(V) / V)²), con u(m) = 0,01 g y u(V) = ' + coma(MZ.tol, 2) + ' mL.'); return; }
+      if (Math.abs(v - u) > u * .4) { c.rara = true; tecnico('mal', 'u(c) = c · √((u(m) / m)² + (u(V) / V)²), con u(m) = 0,01 g y u(V) = {t} mL.', { t: coma(MZ.tol, 2) }); return; }
       if (cifras(c.v) > 2) { c.rara = true; tecnico('mal', 'El valor es correcto. Una incertidumbre se da con una cifra significativa (dos como mucho).'); return; }
-      c.ok = true; tecnico('bien', 'Correcto: c = ' + cu.c.v + ' ± ' + c.v + ' mol/L.');
+      c.ok = true; tecnico('bien', 'Correcto: c = {c} ± {u} mol/L.', { c: cu.c.v, u: c.v });
     }
   }
 
@@ -1223,29 +1230,29 @@
     var pasos = pasosCurso(), d = datos();
     if (st.nivel === 'libre') {
       return '<section class="hoja libre" id="hoja-guion"><div class="cab"><h2>Práctica libre</h2><span class="nota">' + nombreEnc(st.enc) + '</span></div>' +
-        '<div class="obj"><b>Objetivo:</b> preparar ' + d.V + ' mL de disolución de sulfato de cobre(II) de ' + concTexto() + ' y decir cuánto te fías de ella.</div>' +
+        '<div class="obj">' + T('<b>Objetivo:</b> preparar {V} mL de disolución de sulfato de cobre(II) de {c} y decir cuánto te fías de ella.', { V: d.V, c: concTexto() }) + '</div>' +
         '<ol class="proc">' + pasos.map(function (p, i) { return '<li><i>' + (i + 1) + '</i>' + p[0] + '</li>'; }).join('') + '</ol>' +
         '<div class="obj">El material se coge y se lleva con el puntero, como en el laboratorio. El frasco se abre tocándolo.</div></section>';
     }
     var a = pasoActual();
     if (a >= 7 && !cu.guionTocado) cu.guionAbierto = false;
-    var cab = '<button class="cab" id="b-guion" aria-expanded="' + cu.guionAbierto + '"><h2>Guion de la práctica</h2><span class="nota"' + (a >= 8 ? ' style="color:var(--bien);font-weight:650"' : '') + '>' + (a >= 8 ? '✓ 8 de 8' : 'Paso ' + (a + 1) + ' de 8') + ' ' + (cu.guionAbierto ? '▴' : '▾') + '</span></button>';
+    var cab = '<button class="cab" id="b-guion" aria-expanded="' + cu.guionAbierto + '"><h2>Guion de la práctica</h2><span class="nota"' + (a >= 8 ? ' style="color:var(--bien);font-weight:650"' : '') + '>' + (a >= 8 ? T('✓ 8 de 8') : T('Paso {n} de 8', { n: a + 1 })) + ' ' + (cu.guionAbierto ? '▴' : '▾') + '</span></button>';
     if (!cu.guionAbierto) return '<section class="hoja cerrada" id="hoja-guion">' + cab + '</section>';
     return '<section class="hoja" id="hoja-guion">' + cab +
-      '<div class="obj"><b>Objetivo:</b> preparar la disolución del encargo.</div>' +
+      '<div class="obj">' + T('<b>Objetivo:</b> preparar la disolución del encargo.') + '</div>' +
       '<ol class="proc">' + pasos.map(function (p, i) {
         return i < a ? '<li class="hecho"><i>✓</i>' + p[0] + '</li>' : i === a ? '<li class="ahora"><i>' + (i + 1) + '</i><div><b>' + p[0] + '</b><span>' + p[1] + '</span></div></li>' : '<li><i>' + (i + 1) + '</i>' + p[0] + '</li>';
       }).join('') + '</ol></section>';
   }
   function caja(id) {
     var c = cu[id], cls = 'caja' + (c.ok ? ' hecha' : c.rara ? ' rara' : '');
-    return '<input class="' + cls + '" id="c-' + id + '" value="' + c.v.replace(/"/g, '') + '" inputmode="decimal" autocomplete="off"' + (c.ok && st.nivel === 'guiada' ? ' readonly' : '') + ' aria-label="' + id + '">';
+    return '<input class="' + cls + '" id="c-' + id + '" value="' + c.v.replace(/"/g, '') + '" inputmode="decimal" autocomplete="off"' + (c.ok && st.nivel === 'guiada' ? ' readonly' : '') + ' aria-label="' + ({ mcalc: T('Masa que necesito'), mpes: T('Masa que he pesado'), V: T('Volumen del matraz'), n: 'n', c: 'c', uc: 'u(c)' }[id] || id) + '">';
   }
   function fila(sim, nom, id, inc) { return '<div class="fila"><div class="mag"><b>' + sim + '</b> <span>' + nom + '</span></div>' + caja(id) + '<div class="inc">' + inc + '</div><div class="tic">' + (cu[id].ok ? '✓' : '') + '</div></div>'; }
   function htmlFilas() {
     var d = datos(), h = '';
     h += fila('m', 'que necesito', 'mcalc', 'g');
-    h += fila('m', 'que he pesado', 'mpes', '± 0,01 g');
+    h += fila('m', 'que he pesado', 'mpes', '± ' + coma(0.01, 2) + ' g');
     h += fila('V', 'del matraz', 'V', '± ' + coma(MZ.tol, 2) + ' mL');
     if (bach()) { h += fila('n', '= m / M', 'n', 'mol'); h += fila('c', '= n / V', 'c', 'mol/L'); h += fila('u(c)', '', 'uc', 'mol/L'); }
     else h += fila('c', '= m / V', 'c', 'g/L');
@@ -1258,22 +1265,24 @@
   function pct(x) { var a = Math.abs(x * 100); return coma(a, a < 0.095 ? 2 : 1) + ' %'; }
   function htmlInforme() {
     var r = real(), m = lab.mat, d = datos(), ud = bach() ? ' mol/L' : ' g/L', h = '';
-    h += '<div class="res"><b>c = ' + cu.c.v + (bach() ? ' ± ' + cu.uc.v : '') + ud + '</b><br>El encargo pedía ' + concTexto() + '. ' + (Math.abs(num(cu.c.v) - (bach() ? d.M : d.gL)) <= (bach() ? d.M : d.gL) * .021 ? 'Estás dentro del ± 2 %.' : '') + '</div>';
+    h += '<div class="res"><b>c = ' + cu.c.v + (bach() ? ' ± ' + cu.uc.v : '') + ud + '</b><br>' + T('El encargo pedía {c}.', { c: concTexto() }) + ' ' + (Math.abs(num(cu.c.v) - (bach() ? d.M : d.gL)) <= (bach() ? d.M : d.gL) * .021 ? T('Estás dentro del ± 2 %.') : '') + '</div>';
     h += '<div class="etiqueta-fin">CuSO₄ · ' + cu.c.v + ud + ' · ' + hoy() + '</div>';
     h += '<div class="fia"><b>Control del técnico</b><ul>';
-    h += '<li>Soluto en el matraz: ' + (r.soluto > .9995 ? 'todo' : coma(r.soluto * 100, 1) + ' %') + (r.vaso > .0005 ? '. En el vaso se quedó el ' + pct(r.vaso) : '') + (r.vidrio > .0005 ? '. En el vidrio de reloj, el ' + pct(r.vidrio) : '') + (r.derrame > .0005 ? '. Derramado, el ' + pct(r.derrame) : '') + '.</li>';
-    h += '<li>Enrase: ' + (Math.abs(gotasExceso()) === 0 ? 'en el aforo' : (gotasExceso() > 0 ? gotasExceso() + ' gota' + (gotasExceso() > 1 ? 's' : '') + ' de más' : (-gotasExceso()) + ' gota' + (gotasExceso() < -1 ? 's' : '') + ' de menos') + ' (' + pct(r.exc) + ')') + '.</li>';
-    h += '<li>Homogénea: ' + m.inv + ' inversiones.</li>';
+    h += '<li>' + T('Soluto en el matraz: {s}', { s: r.soluto > .9995 ? T('todo') : coma(r.soluto * 100, 1) + ' %' }) + (r.vaso > .0005 ? '. ' + T('En el vaso se quedó el {p}', { p: pct(r.vaso) }) : '') + (r.vidrio > .0005 ? '. ' + T('En el vidrio de reloj, el {p}', { p: pct(r.vidrio) }) : '') + (r.derrame > .0005 ? '. ' + T('Derramado, el {p}', { p: pct(r.derrame) }) : '') + '.</li>';
+    var ge = gotasExceso();
+    h += '<li>' + T('Enrase: {e}', { e: ge === 0 ? T('en el aforo') : T(ge === 1 ? '1 gota de más' : ge > 1 ? '{n} gotas de más' : ge === -1 ? '1 gota de menos' : '{n} gotas de menos', { n: Math.abs(ge) }) + ' (' + pct(r.exc) + ')' }) + '.</li>';
+    h += '<li>' + T('Homogénea: {n} inversiones.', { n: m.inv }) + '</li>';
     if (lab.devuelto) h += '<li>Reactivo: devolviste soluto al frasco. Lo que sale del frasco no vuelve.</li>';
-    h += '<li>Concentración medida: <b>' + sig(r.c, 4) + ud + '</b>.</li></ul></div>';
+    h += '<li>' + T('Concentración medida: <b>{c}</b>.', { c: sig(r.c, 4) + ud }) + '</li></ul></div>';
     var um = 0.01 / mPesada() * 100, uv = MZ.tol / d.V * 100;
-    h += '<div class="fia"><b>¿Cuánto te fías?</b> La pesada aporta el ' + coma(um, um < .095 ? 2 : 1) + ' % y el matraz, el ' + coma(uv, uv < .095 ? 2 : 1) + ' %. Lo que limita tu disolución es ' + (um > uv ? 'la balanza' : 'el matraz') + '. ' + (r.soluto < .995 ? 'Pero el soluto que no llegó al matraz pesa más que las dos cosas juntas.' : 'Enjuagar bien importa más que cualquiera de las dos.') + '</div>';
+    h += '<div class="fia"><b>' + T('¿Cuánto te fías?') + '</b> ' + T(um > uv ? 'La pesada aporta el {a} % y el matraz, el {b} %. Lo que limita tu disolución es la balanza.' : 'La pesada aporta el {a} % y el matraz, el {b} %. Lo que limita tu disolución es el matraz.', { a: coma(um, um < .095 ? 2 : 1), b: coma(uv, uv < .095 ? 2 : 1) }) + ' ' + T(r.soluto < .995 ? 'Pero el soluto que no llegó al matraz pesa más que las dos cosas juntas.' : 'Enjuagar bien importa más que cualquiera de las dos.') + '</div>';
     h += pregunta('mitad', 'Si viertes la mitad en otro frasco, ¿qué concentración tiene cada mitad?', ['La misma que antes', 'La mitad', 'El doble'], 0, 'Eso es: la concentración no depende de cuánta disolución cojas. Cambia la cantidad de soluto, no la proporción.', 'Piensa en el color: ¿cambia al repartir la disolución en dos vasos?');
     h += pregunta('residuo', '¿Dónde va el sulfato de cobre(II) que te ha sobrado?', ['Al fregadero, con mucha agua', 'Al bidón de residuos de sales metálicas', 'De vuelta al frasco'], 1, 'Correcto. Mira el pictograma del frasco: es peligroso para el medio acuático.', 'Mira los pictogramas del frasco y recuerda por qué no se devuelve nada al frasco.');
     return h;
   }
   function pregunta(id, enun, ops, buena, bien, mal) {
     var v = cu[id];
+    enun = T(enun); ops = ops.map(function (o) { return T(o); }); bien = T(bien); mal = T(mal);
     return '<div class="opc"><p>' + enun + '</p><div class="opciones">' + ops.map(function (o, i) { return '<label class="' + (v === i ? (i === buena ? 'bien' : 'mal') : '') + '"><input type="radio" name="q-' + id + '" value="' + i + '"' + (v === i ? ' checked' : '') + ' data-buena="' + buena + '" data-bien="' + bien + '" data-mal="' + mal + '"> ' + o + '</label>'; }).join('') + '</div></div>';
   }
   function htmlCuaderno() {
@@ -1282,13 +1291,13 @@
       h = '<section class="hoja crece" id="hoja-cuaderno"><div class="cab"><h2>Tu hoja</h2><span class="nota">Aquí no se corrige</span></div>';
       if (cu.tecnico) h += '<p class="tecnico ' + (cu.tecnico.tipo === 'bien' ? '' : cu.tecnico.tipo) + '" role="status">' + cu.tecnico.s + '</p>';
       h += '<div class="scroll" id="cu-scroll"><p class="obj">Apunta tus medidas y cálculos en el guion en papel. Estas casillas son solo para exportarlas; nadie las revisa.</p>' + htmlFilas();
-      h += '<p class="obj"><b>Material:</b> balanza de 0,01 g, matraz aforado de ' + d.V + ' mL (± ' + coma(MZ.tol, 2) + ' mL), vaso de 100 mL, embudo, varilla y frasco lavador. ' + (bach() ? 'M(CuSO₄·5H₂O) = 249,69 g/mol.' : '') + '</p>';
-      if (lab.entregado) { var r = real(); h += '<div class="fia"><b>Medida de control del técnico</b><br>Concentración de tu disolución: <b>' + sig(r.c, 4) + (bach() ? ' mol/L' : ' g/L') + '</b>' + (lab.mat.inv < 8 ? '<br>La muestra de arriba y la de abajo no dan lo mismo: no es homogénea.' : '') + '<br>Compárala con la que has calculado y explica la diferencia en tu informe.</div>'; }
+      h += '<p class="obj">' + T('<b>Material:</b> balanza de 0,01 g, matraz aforado de {V} mL (± {t} mL), vaso de 100 mL, embudo, varilla y frasco lavador.', { V: d.V, t: coma(MZ.tol, 2) }) + ' ' + (bach() ? 'M(CuSO₄·5H₂O) = ' + coma(249.69, 2) + ' g/mol.' : '') + '</p>';
+      if (lab.entregado) { var r = real(); h += '<div class="fia"><b>' + T('Medida de control del técnico') + '</b><br>' + T('Concentración de tu disolución: <b>{c}</b>', { c: sig(r.c, 4) + (bach() ? ' mol/L' : ' g/L') }) + (lab.mat.inv < 8 ? '<br>' + T('La muestra de arriba y la de abajo no dan lo mismo: no es homogénea.') : '') + '<br>' + T('Compárala con la que has calculado y explica la diferencia en tu informe.') + '</div>'; }
       h += '</div><div class="pie"><button class="bot' + (lab.mat.tapon && !lab.entregado ? ' lleno' : '') + '" id="b-entregar"' + (lab.mat.tapon && lab.mat.vol > d.V * .5 ? '' : ' disabled') + '>Entregar al técnico</button><button class="bot" id="b-csv">⤓ Exportar CSV</button></div></section>';
       return h;
     }
     var fin = pasoActual() >= 8;
-    h = '<section class="hoja crece" id="hoja-cuaderno"><div class="cab"><h2>Cuaderno</h2><span class="nota">' + (fin ? nombreEnc(st.enc) : 'Tú escribes; el técnico revisa') + '</span></div>';
+    h = '<section class="hoja crece" id="hoja-cuaderno"><div class="cab"><h2>Cuaderno</h2><span class="nota">' + (fin ? nombreEnc(st.enc) : T('Tú escribes; el técnico revisa')) + '</span></div>';
     if (cu.tecnico) h += '<p class="tecnico ' + (cu.tecnico.tipo === 'bien' ? '' : cu.tecnico.tipo) + '" role="status">' + cu.tecnico.s + '</p>';
     h += '<div class="scroll" id="cu-scroll">' + htmlFilas();
     if (fin) h += htmlInforme();
@@ -1300,17 +1309,18 @@
     var aMedias = activo && activo.classList && activo.classList.contains('caja') ? activo.value : null;
     var sc = $('#cu-scroll'), top = sc ? sc.scrollTop : 0;
     col.innerHTML = htmlGuion() + htmlCuaderno();
+    if (window.i18n) i18n.translateTree(col);   // textos fijos del guion y del cuaderno
     var sc2 = $('#cu-scroll'); if (sc2) sc2.scrollTop = top;
     var bg = $('#b-guion'); if (bg) bg.onclick = function () { cu.guionAbierto = !cu.guionAbierto; cu.guionTocado = true; pintarCuaderno(); };
     col.querySelectorAll('input.caja').forEach(function (inp) {
       inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); confirmar(inp); } });
       inp.addEventListener('change', function () { confirmar(inp); });
     });
-    col.querySelectorAll('.opciones input').forEach(function (r) { r.onchange = function () { var id = r.name.slice(2), ok = r.value === r.dataset.buena; cu[id] = +r.value; tecnico(ok ? 'bien' : 'mal', ok ? r.dataset.bien : r.dataset.mal); pintarCuaderno(); anunciar(cu.tecnico.s); }; });
+    col.querySelectorAll('.opciones input').forEach(function (r) { r.onchange = function () { var id = r.name.slice(2), ok = r.value === r.dataset.buena; cu[id] = +r.value; cu.tecnico = { tipo: ok ? 'bien' : 'mal', s: ok ? r.dataset.bien : r.dataset.mal }; pintarCuaderno(); anunciar(cu.tecnico.s); }; });
     var b;
     if ((b = $('#b-csv'))) b.onclick = exportarCSV;
     if ((b = $('#b-repetir'))) b.onclick = function () { empezar(); };
-    if ((b = $('#b-entregar'))) b.onclick = function () { lab.entregado = true; cu.tecnico = null; pintarCuaderno(); anunciar('El técnico ha medido tu disolución.'); };
+    if ((b = $('#b-entregar'))) b.onclick = function () { lab.entregado = true; cu.tecnico = null; pintarCuaderno(); anunciar(T('El técnico ha medido tu disolución.')); };
     if (idFoco && document.getElementById(idFoco)) {
       var n = document.getElementById(idFoco); n.focus({ preventScroll: true });
       if (aMedias != null && n.value !== aMedias && !n.classList.contains('hecha')) n.value = aMedias;
@@ -1325,13 +1335,13 @@
     todo();
   }
   function exportarCSV() {
-    var d = datos(), filas = [['Encargo', st.nivel === 'guiada' ? st.enc : 'n.º ' + st.enc], ['Volumen (mL)', d.V], ['Concentración pedida', concTexto()], [],
-      ['m que necesito (g)', cu.mcalc.v], ['m que he pesado (g)', cu.mpes.v], ['V del matraz (mL)', cu.V.v]];
+    var d = datos(), filas = [[T('Encargo'), st.nivel === 'guiada' ? st.enc : T('n.º {n}', { n: st.enc })], [T('Volumen (mL)'), d.V], [T('Concentración pedida'), concTexto()], [],
+      [T('m que necesito (g)'), cu.mcalc.v], [T('m que he pesado (g)'), cu.mpes.v], [T('V del matraz (mL)'), cu.V.v]];
     if (bach()) filas.push(['n (mol)', cu.n.v], ['c (mol/L)', cu.c.v], ['u(c) (mol/L)', cu.uc.v]); else filas.push(['c (g/L)', cu.c.v]);
-    if ((st.nivel === 'guiada' && pasoActual() >= 8) || lab.entregado) filas.push([], ['Concentración medida por el técnico', sig(real().c, 4) + (bach() ? ' mol/L' : ' g/L')]);
-    var csv = '﻿' + filas.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c) + '"'; }).join(';'); }).join('\r\n');
+    if ((st.nivel === 'guiada' && pasoActual() >= 8) || lab.entregado) filas.push([], [T('Concentración medida por el técnico'), sig(real().c, 4) + (bach() ? ' mol/L' : ' g/L')]);
+    var csv = '﻿' + filas.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c) + '"'; }).join(EN ? ',' : ';'); }).join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'disolucion-' + st.enc.toLowerCase() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+    a.download = T('disolucion') + '-' + st.enc.toLowerCase() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   }
 
   // ===== Cabecera y arranque =====
@@ -1342,6 +1352,7 @@
     s.innerHTML = ids.map(function (id) { return '<option value="' + id + '"' + (id === st.enc ? ' selected' : '') + '>' + nombreEnc(id) + '</option>'; }).join('');
     var u = new URL(location.href); u.search = '';
     u.searchParams.set('nivel', st.nivel); u.searchParams.set('curso', st.curso); u.searchParams.set('encargo', st.enc);
+    if (window.i18n && i18n.lang !== 'es') u.searchParams.set('lang', i18n.lang);   // el enlace y la recarga conservan el idioma
     $('#enlace-clase').value = u.toString();
     try { history.replaceState(null, '', '?' + u.searchParams.toString()); } catch (e) { }
   }
@@ -1369,14 +1380,16 @@
     reiniciarLab(); reiniciarCuaderno();
     dibujarFondo(); dibujarCartel(); pintarCabecera(); ajustarVista(); todo();
   }
+  var sello = document.querySelector('.sello');   // el sello lleva a la portada en el idioma de la página
+  if (sello && window.i18n && ['en', 'ca', 'eu', 'gl', 'va'].indexOf(i18n.lang) >= 0) sello.href = 'https://simulaciencia.es/' + i18n.lang + '/';
   crearMandos();
   $('#b-epi').onclick = ponerEpi;
   document.querySelectorAll('#nivel button').forEach(function (b) { b.onclick = function () { if (st.nivel === b.dataset.v) return; st.nivel = b.dataset.v; st.enc = st.nivel === 'guiada' ? 'A' : '1'; empezar(); }; });
   document.querySelectorAll('#curso button').forEach(function (b) { b.onclick = function () { if (st.curso === b.dataset.v) return; st.curso = b.dataset.v; empezar(); }; });
   $('#encargo').onchange = function () { st.enc = this.value; empezar(); };
-  $('#b-reiniciar').onclick = function () { empezar(); anunciar('Material limpio. Empiezas de nuevo.'); };
+  $('#b-reiniciar').onclick = function () { empezar(); anunciar(T('Material limpio. Empiezas de nuevo.')); };
   $('#b-ajustes').onclick = function () { var p = $('#pop-ajustes'); p.hidden = !p.hidden; this.setAttribute('aria-expanded', !p.hidden); };
-  $('#b-copiar').onclick = function () { var i = $('#enlace-clase'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); } this.textContent = 'Copiado'; var b = this; setTimeout(function () { b.textContent = 'Copiar enlace'; }, 1500); };
+  $('#b-copiar').onclick = function () { var i = $('#enlace-clase'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); } this.textContent = T('Copiado'); var b = this; setTimeout(function () { b.textContent = T('Copiar enlace'); }, 1500); };
   $('#b-pantalla').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); };
   document.querySelectorAll('#partes button').forEach(function (b) { b.onclick = function () { irZona(b.dataset.z); }; });
   document.querySelectorAll('.pestanas button').forEach(function (b) { b.onclick = function () { document.body.dataset.p = b.dataset.p; document.querySelectorAll('.pestanas button').forEach(function (q) { q.classList.toggle('on', q === b); }); colocarMandos(); }; });
