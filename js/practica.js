@@ -1376,7 +1376,7 @@
   $('#encargo').onchange = function () { st.enc = this.value; empezar(); };
   $('#b-reiniciar').onclick = function () { empezar(); anunciar('Material limpio. Empiezas de nuevo.'); };
   $('#b-ajustes').onclick = function () { var p = $('#pop-ajustes'); p.hidden = !p.hidden; this.setAttribute('aria-expanded', !p.hidden); };
-  $('#b-copiar').onclick = function () { var i = $('#enlace-clase'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); } this.textContent = 'Copiado'; var b = this; setTimeout(function () { b.textContent = 'Copiar enlace'; }, 1500); };
+  $('#b-copiar').onclick = function () { var i = $('#enlace-clase'); i.select(); try { navigator.clipboard.writeText(i.value).catch(function () { try { document.execCommand('copy'); } catch (e2) { } }); } catch (e) { document.execCommand('copy'); } this.textContent = 'Copiado'; var b = this; setTimeout(function () { b.textContent = 'Copiar enlace'; }, 1500); };
   $('#b-pantalla').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); };
   document.querySelectorAll('#partes button').forEach(function (b) { b.onclick = function () { irZona(b.dataset.z); }; });
   document.querySelectorAll('.pestanas button').forEach(function (b) { b.onclick = function () { document.body.dataset.p = b.dataset.p; document.querySelectorAll('.pestanas button').forEach(function (q) { q.classList.toggle('on', q === b); }); colocarMandos(); }; });
