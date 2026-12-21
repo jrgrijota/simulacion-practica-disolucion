@@ -76,4 +76,8 @@ todo el soluto que tendrá la disolución, y el agua solo lo reparte en más vol
   quepan en el banco.
 
 Enlace directo: `dilucion/?nivel=guiada|libre&curso=eso|bach&encargo=A|B|C|1…30`. La clave de los
-encargos está en `dilucion/js/encargos.js`. De momento, solo en español.
+encargos está en `dilucion/js/encargos.js`.
+
+Idiomas: español y, con `?lang=`, inglés, catalán, valenciano, euskera, gallego y portugués de Brasil.
+Las frases propias de esta parte están en `dilucion/js/i18n-*.js`; las que comparte con la primera
+se toman de `js/i18n-*.js` (en portugués van todas en `dilucion/js/i18n-pt.js`).

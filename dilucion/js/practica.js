@@ -231,7 +231,7 @@
     el('ellipse', { cx: cx, cy: APOYO + 1.5, rx: w / 2 * .9, ry: 1.6, fill: '#18232c', opacity: op * 1.1, filter: 'url(#fS2)' }, p);
   }
   function placa(p, cx, s) {
-    var w = s.length * 8.6 + 28, y = CANTO + 26;
+    var w = i18n.t(s).length * 8.6 + 28, y = CANTO + 26;
     el('rect', { x: cx - w / 2, y: y, width: w, height: 28, rx: 3, fill: '#f7f9fa', stroke: '#9ba8b3' }, p);
     el('rect', { x: cx - w / 2 + 1, y: y + 1, width: w - 2, height: 5, rx: 2, fill: '#fff' }, p);
     [cx - w / 2 + 7, cx + w / 2 - 7].forEach(function (x) { el('circle', { cx: x, cy: y + 14, r: 1.8, fill: '#8e9ba6' }, p); });
@@ -1030,6 +1030,7 @@
     epi.innerHTML = '<svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 5 Q2 2 5 2 L21 2 Q24 2 24 5 L23 10 Q22.5 13 19.5 13 L16.5 13 Q14.5 13 14 10.5 Q13 9 12 10.5 Q11.5 13 9.5 13 L6.5 13 Q3.5 13 3 10 Z" fill="' + (lab.epi ? '#dcefe4' : '#e4f1f7') + '" stroke="currentColor" stroke-width="1.6"/></svg>' + (lab.epi ? '✓ ' : '') + i18n.t('Gafas y guantes');
     var sol = $('#b-sol'); sol.setAttribute('aria-pressed', st.sol);
     sol.innerHTML = '<svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><circle cx="4" cy="5" r="2.4" fill="currentColor"/><circle cx="12" cy="3.5" r="2.4" fill="currentColor"/><circle cx="8" cy="11.5" r="2.4" fill="currentColor"/><circle cx="16.5" cy="10" r="2.4" fill="currentColor"/></svg>' + (st.sol ? '✓ ' : '') + i18n.t('Ver el soluto');
+    sol.style.left = movil.matches ? '' : (epi.offsetLeft + epi.offsetWidth + 8) + 'px';   // justo detrás del de las gafas, mida lo que mida su texto
     colocarMandos();
   }
   function colocarMandos() {
@@ -1409,7 +1410,7 @@
       [i18n.t(bach() ? 'n de soluto que necesito (mol)' : 'm de soluto que necesito (g)'), cu.ms.v], [i18n.t('V1 de madre (mL)'), cu.V1.v], [i18n.t('V2 del matraz (mL)'), cu.V2.v]];
     if (bach()) filas.push([i18n.t('Factor de dilución V2/V1'), cu.f.v], ['c2 (mol/L)', cu.c2.v], ['u(c2) (mol/L)', cu.uc.v]); else filas.push(['c2 (g/L)', cu.c2.v]);
     if ((st.nivel === 'guiada' && pasoActual() >= 8) || lab.entregado) filas.push([], [i18n.t('Concentración medida por el técnico'), sig(real().c, 4) + ' ' + ud()]);
-    var csv = '\ufeff' + filas.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c) + '"'; }).join(';'); }).join('\r\n');
+    var csv = '\ufeff' + filas.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     a.download = 'dilucion-' + st.enc.toLowerCase() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   }
