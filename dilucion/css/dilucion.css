@@ -1,0 +1,20 @@
+/* «Diluir una disolución»: lo que añade a css/practica.css de «Preparar una disolución». */
+.sello{padding-right:4px;gap:2px}
+.sello-web{display:flex;align-items:center;gap:7px;padding-right:5px;color:inherit;text-decoration:none}
+.sello-sep{flex:none;width:1px;height:16px;background:var(--linea);margin-right:2px}
+.sello-red{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:inherit;text-decoration:none}
+.sello-red:hover,.sello-red:focus-visible{color:var(--toque)}
+.parte{font-weight:600;color:var(--toque);text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent}
+.parte:hover,.parte:focus-visible{border-bottom-color:var(--toque)}
+/* Mando «Ver el soluto», junto al de gafas y guantes */
+.epi.sol{left:auto;top:12px;position:absolute;background:#fff;border:2px solid #0a2a66;color:#0a2a66}
+.epi.sol[aria-pressed=true]{background:#0a2a66;border:2px solid #0a2a66;color:#fff}
+.banco .epi.sol{left:204px}
+#svg [data-arr]{cursor:pointer}
+@media (max-width:1500px){header .parte{display:none}}
+.pop .parte{align-self:flex-start}
+@media (max-width:900px){
+  .sello-web span{display:none}
+  .banco .epi.sol{position:static;order:1;height:32px;font-size:14px;padding:0 10px 0 7px}
+  .partes .desliza{display:none}
+}
