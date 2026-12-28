@@ -687,13 +687,13 @@
   // Zonas que se pueden coger con el puntero (transparentes, encima del dibujo)
   function zonas(g) {
     if (drag && drag.mov) return;
-    function z(k, x, y, w, h, cur) { el('rect', { x: x, y: y, width: w, height: h, fill: 'transparent', 'data-arr': k, style: 'cursor:' + (cur || 'grab') }, g); }
+    function z(k, x, y, w, h, cur) { el('rect', { x: x, y: y, width: w, height: h, fill: 'transparent', 'data-arr': k, style: 'cursor:' + (cur || 'pointer') }, g); }
     var m = lab.mat, v = lab.vid, yT = MZ.yTop, ro = MZ.rout;
     z('frasco', FR - 68, APOYO - 190, 136, 190, 'pointer');
     z('lavador', LX - 62, APOYO - 300, 124, 300);
     z('vaso', VX - VR - 8, VTOP, 2 * VR + 16, VH);
     z('varilla', VX + 14, VTOP - 76, 66, 76);
-    z('matraz', PX - ro - 8, yT, 2 * ro + 16, MZ.yc - yT, m.tapon ? 'grab' : 'default'); z('matraz', PX - MZ.rb, MZ.yc, 2 * MZ.rb, MZ.hb, m.tapon ? 'grab' : 'default');
+    z('matraz', PX - ro - 8, yT, 2 * ro + 16, MZ.yc - yT, m.tapon ? 'pointer' : 'default'); z('matraz', PX - MZ.rb, MZ.yc, 2 * MZ.rb, MZ.hb, m.tapon ? 'pointer' : 'default');
     z('espatula', 195, APOYO - 5, 238, 20);
     if (v.en === 'mesa') z('vidrio', 380, APOYO - 20, 164, 28); else if (v.en === 'plato') z('vidrio', BCX - 84, BTOP - 64, 168, 50); else if (v.en === 'vaso') z('vidrio', VX - 106, VTOP - 40, 82, 62);
     if (m.tapon) z('tapon', PX - ro - 10, yT - 30, 2 * ro + 20, 34); else z('tapon', TAPX - ro - 10, APOYO - 56, 2 * ro + 20, 60);
