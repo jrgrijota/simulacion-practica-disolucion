@@ -27,7 +27,7 @@ window.I18N_CA = {
   "En el vaso no hay líquido que verter. Añade agua con el frasco lavador.": "Al vas no hi ha líquid per abocar. Afegeix aigua amb el setrill.",
   "Sin embudo, parte de la disolución ha caído fuera del matraz. Ese soluto ya no está en tu disolución.": "Sense embut, part de la dissolució ha caigut fora del matràs. Aquest solut ja no és a la teua dissolució.",
   "Quedan cristales sin disolver en el vaso. Añade un poco de agua, remueve y vuelve a verter.": "Queden cristalls sense dissoldre al vas. Afegeix una mica d'aigua, remena i torna a abocar.",
-  "En el vaso quedan gotas azules: ahí hay soluto. Enjuaga con un poco de agua y viértelo también (tres veces).": "Al vas queden gotes blaves: ahí hi ha solut. Esbandeix amb una mica d'aigua i aboca-ho també (tres vegades).",
+  "En el vaso quedan gotas azules: ahí hay soluto. Enjuaga con un poco de agua y viértelo también (tres veces).": "Al vas queden gotes blaves: aquí hi ha solut. Esbandeix amb una mica d'aigua i aboca-ho també (tres vegades).",
   "Enjuague {n} de 3. Cada enjuague arrastra la mayor parte de lo que quedaba.": "Esbandida {n} de 3. Cada esbandida arrossega la major part del que quedava.",
   "Tres enjuagues: en el vaso ya no queda soluto que se note. Ahora añade agua al matraz hasta cerca del aforo.": "Tres esbandides: al vas ja no queda solut que es note. Ara afegeix aigua al matràs fins prop de l'aforament.",
   "{n} gotas": "{n} gotes",
